@@ -1,0 +1,24 @@
+# Chat page
+streamlit==1.69.0
+
+# Language model (Ollama itself is installed separately)
+ollama==0.6.5
+
+# Search: embeddings and vector index
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.16.0
+faiss-cpu==1.16.1
+numpy==2.5.5
+
+# Ontology and reasoner (jdk4py brings the Java that Pellet needs)
+owlready2==0.51
+jdk4py==25.0.5.1
+
+# Documents and results
+pypdf==7.4.2
+pandas==3.1.2
+
+# Sinhala and Tamil
+langdetect==1.0.9
+sentencepiece==0.2.3
