@@ -15,6 +15,7 @@ COLUMNS = ["doc_id", "file", "title", "label", "publisher", "url",
 # Sri Lankan mobile and office numbers, such as 071 234 5678 or 011 234 5678
 PHONE = re.compile(r"\b0\d{2}[\s-]?\d{3}[\s-]?\d{4}\b")
 SAMPLE_PHONE = "0000000000"
+SAMPLE_NOTICE = "Sample contact, not real"
 
 
 def check():
@@ -43,6 +44,10 @@ def check():
                 problems.append(f"{name}: contains the phone number {number}")
         if row["label"] == config.LABEL_SYNTHETIC and "synthetic sample" not in text.lower():
             problems.append(f"{name}: does not say that it is a synthetic sample")
+        for line in text.splitlines():
+            made_up = "example.com" in line or SAMPLE_PHONE in re.sub(r"\D", "", line)
+            if made_up and SAMPLE_NOTICE not in line:
+                problems.append(f"{name}: a sample contact has no notice")
         print(f"{row['label']:<17} {len(sections):>2} sections "
               f"{len(text.split()):>5} words  {name}")
 
