@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+envs/
+
+# KDU's original files: we link to them, we do not republish them
+data/raw/
+
+# Built by our own code
+data/index/
+
+# Report files hold personal details
+*.pdf
+*.docx
+docs/report_notes.md
+
+# Private settings and editor files
+.env
+.streamlit/secrets.toml
+.vscode/
