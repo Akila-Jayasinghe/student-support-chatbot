@@ -1,0 +1,35 @@
+language,use,word,english
+si,question,පැමිණීම,attendance
+si,question,නවක වදය,ragging
+si,question,හිරිහැර,harassment
+si,question,වාරිකය,instalment
+si,question,උපදේශකවරයෙක්,counsellor
+si,question,උපදේශකවරයා,counsellor
+ta,question,வருகை,attendance
+ta,question,பகிடிவதை,ragging
+ta,question,தவணை,instalment
+ta,question,ஆலோசகர்,counsellor
+si,answer,පැමිණීම,attendance
+si,answer,නවක වදය,ragging
+si,answer,ගෙදර මතක් වීම,missing home
+si,answer,ගෙදර මතක් වීම,homesickness
+si,answer,අධ්‍යයන උපදේශක,academic mentor
+si,answer,අධ්‍යයන උපදේශක,mentor
+si,answer,උපදේශකවරයා,counsellor
+si,answer,නැවත විභාගය ලියන අපේක්ෂකයා,repeat candidate
+si,answer,අත් වෙව්ලීම,shaking hands
+si,answer,ඔබටම හානි කරගැනීම,harming yourself
+si,answer,කරකැවිල්ල,dizziness
+si,answer,soon,early
+si,answer,stressed,overwhelmed
+si,answer,take,sit
+ta,answer,வருகை,attendance
+ta,answer,துன்புறுத்தல்,ragging
+ta,answer,வீட்டு நினைவு,missing home
+ta,answer,வீட்டு நினைவு,homesickness
+ta,answer,கல்வி வழிகாட்டி,academic mentor
+ta,answer,ஆலோசகர்,counsellor
+ta,answer,மீண்டும் தேர்வு எழுதும் மாணவர்,repeat candidate
+ta,answer,trembling hands,shaking hands
+ta,answer,stressed,overwhelmed
+ta,answer,take,sit
