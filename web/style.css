@@ -31,6 +31,8 @@
 
   --sky-a: #6cc9ee; --sky-b: #fff0c2; --sun: #ffd24a; --cloud: #ffffff;
   --hill-1: #7fcfb2; --hill-2: #45ab8c; --ground: #2c8a70;
+  --wall: #eef0f3; --wall-dark: #6f7885; --glass: #4d6f8c; --sand: #f0d69c;
+  --leaf: #8fcf3c; --leaf-dark: #4f9a35; --leaf-light: #b9e35c; --trousers: #23242f;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -48,6 +50,8 @@
 
   --sky-a: #181b45; --sky-b: #5a4a94; --sun: #fff3cf; --cloud: #353a78;
   --hill-1: #37407f; --hill-2: #263169; --ground: #1a2350;
+  --wall: #8c92bd; --wall-dark: #4b5185; --glass: #ffd98a; --sand: #4a4a80;
+  --leaf: #3f8a5c; --leaf-dark: #2b6650; --leaf-light: #5aa86c; --trousers: #0e0f1a;
 }
 
 /* ---------- Base ---------- */
@@ -100,24 +104,33 @@ strong, b { font-weight: 800; }
 .urgent:hover { background: #a81930; }
 
 /* ---------- Start page ---------- */
-.hero { position: relative; display: grid; align-items: center; min-height: min(34rem, 68vh); padding: 6rem max(5vw, 1.1rem) 4.5rem; overflow: hidden; }
+.hero { position: relative; display: grid; align-items: center; min-height: min(max(34rem, 34vw), 68vh); padding: 6rem max(5vw, 1.1rem) 4.5rem; overflow: hidden; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero { background: linear-gradient(var(--sky-a), var(--sky-b)); }
 .sky-a { stop-color: var(--sky-a); } .sky-b { stop-color: var(--sky-b); }
 .sun { fill: var(--sun); } .cloud { fill: var(--cloud); opacity: .9; }
 .stars { fill: #ffffff; opacity: 0; } [data-theme="dark"] .stars { opacity: .9; }
 .hill-1 { fill: var(--hill-1); } .hill-2 { fill: var(--hill-2); } .ground { fill: var(--ground); }
-.wall { fill: #fff6e2; } .roof { fill: #d9583b; } .door { fill: #9a7b63; }
-[data-theme="dark"] .wall { fill: #cfc9ea; } [data-theme="dark"] .door { fill: #ffd45c; }
-.trunk { fill: #7a4a35; } .leaf { fill: #f2542d; } .leaf-dark { fill: #cf3a22; } .leaf-light { fill: #ff8350; }
-.petals { fill: #ff7a4a; } .shade { fill: #0c3b3a; opacity: .28; } .bench { fill: #5b3626; }
-.skin { fill: #a8683f; } .hair { fill: #241a24; } .shirt-1 { fill: #ffd24a; } .shirt-2 { fill: #ffffff; }
-.legs { fill: #24398f; } .legs-2 { fill: #3a3350; } .arm { fill: none; stroke: #a8683f; stroke-width: 11; stroke-linecap: round; }
+.wall { fill: var(--wall); } .wall-dark { fill: var(--wall-dark); } .glass { fill: var(--glass); } .sand { fill: var(--sand); }
+.trunk { fill: #7a4a35; } .leaf { fill: var(--leaf); } .leaf-dark { fill: var(--leaf-dark); } .leaf-light { fill: var(--leaf-light); }
+.hedge { fill: var(--leaf-dark); } .flower { fill: #f0452f; } .shade { fill: #0c3b3a; opacity: .28; }
+/* The students: white shirt, black shoulder straps with red stripes, black trousers */
+.shirt { fill: #ffffff; } .collar { fill: #ffffff; stroke: #c3cadf; stroke-width: 1.5; }
+.fold { fill: none; stroke: #c3cadf; stroke-width: 2; stroke-linejoin: round; }
+.strap, .belt { fill: #15151d; } .stripe { stroke: #f0364a; stroke-width: 3; }
+.gold { fill: #d9a521; } .tag { fill: #f0e6c4; } .buckle { fill: #cfd4de; }
+.trousers { fill: var(--trousers); } .shoe { fill: #0b0b10; } .hair { fill: #1d161c; }
+.tone-1 { --skin: #8a5233; } .tone-2 { --skin: #b0744b; } .skin { fill: var(--skin, #9b6240); }
+.arm { fill: none; stroke: var(--skin); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.pocket { fill: none; stroke: #4a4c60; stroke-width: 2.5; } .brow { fill: none; stroke: #1d161c; stroke-width: 3; stroke-linecap: round; }
+.eyes { stroke: #1d161c; stroke-width: 5; stroke-linecap: round; } .smile { fill: none; stroke: #ffffff; stroke-width: 3.5; stroke-linecap: round; }
+.book { fill: #2a46c9; } .page { fill: #ffd45c; }
 .drift { animation: drift 26s ease-in-out infinite alternate; }
 .slow { animation-duration: 40s; }
 @keyframes drift { to { transform: translateX(60px); } }
 
 .hero-text { position: relative; max-width: 37rem; }
+@media (min-width: 60.01rem) { .hero-text { max-width: min(37rem, 43vw); } }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; }
 .hero p { max-width: 31rem; margin: .8rem 0 1.4rem; font-size: 1.15rem; font-weight: 700; line-height: 1.45; }
 

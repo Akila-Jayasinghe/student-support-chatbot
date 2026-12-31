@@ -40,37 +40,59 @@
         <clipPath id="crown"><path d="M905 238c-14-48 30-84 72-78 14-46 78-62 118-34 34-36 104-32 126 10 44-14 98 12 100 58 44 8 62 62 28 90 6 40-46 62-82 44-34 30-94 28-120 0-34 26-94 22-116-8-40 20-96 4-98-34-32-4-44-28-28-48z"/></clipPath>
       </defs>
       <rect class="sky" width="1440" height="620" fill="url(#sky)"/>
-      <circle class="sun" cx="760" cy="222" r="62"/>
-      <g class="stars"><circle cx="180" cy="90" r="3"/><circle cx="420" cy="52" r="2"/><circle cx="610" cy="120" r="3"/><circle cx="850" cy="60" r="2"/><circle cx="1010" cy="64" r="3"/><circle cx="1330" cy="80" r="3"/><circle cx="70" cy="210" r="2"/><circle cx="520" cy="240" r="2"/></g>
+      <circle class="sun" cx="742" cy="150" r="52"/>
+      <g class="stars"><circle cx="290" cy="96" r="3"/><circle cx="420" cy="52" r="2"/><circle cx="610" cy="120" r="3"/><circle cx="850" cy="60" r="2"/><circle cx="1010" cy="64" r="3"/><circle cx="1330" cy="80" r="3"/><circle cx="36" cy="180" r="2"/><circle cx="520" cy="240" r="2"/></g>
       <g class="cloud drift"><path transform="translate(90 -62)" d="M300 150a30 30 0 0 1 56-14 38 38 0 0 1 70 14 24 24 0 0 1 4 48H300a24 24 0 0 1 0-48z"/></g>
-      <g class="cloud drift slow"><path d="M604 92a22 22 0 0 1 42-10 28 28 0 0 1 52 10 18 18 0 0 1 2 36h-96a18 18 0 0 1 0-36z"/></g>
+      <g class="cloud drift slow"><path transform="translate(230 20)" d="M604 92a22 22 0 0 1 42-10 28 28 0 0 1 52 10 18 18 0 0 1 2 36h-96a18 18 0 0 1 0-36z"/></g>
       <path class="hill-1" d="M0 420c150-90 300-110 470-40 150-120 330-130 480-30 170-90 340-70 490 10v260H0z"/>
-      <g transform="translate(206 0)">
-        <path class="wall" d="M596 372h190v70H596z"/><path class="roof" d="M580 374l111-52 111 52z"/>
-        <path class="door" d="M676 442v-38a15 15 0 0 1 30 0v38z"/>
-        <path class="door" d="M614 392h16v22h-16zM644 392h16v22h-16zM722 392h16v22h-16zM752 392h16v22h-16z"/>
-      </g>
+      <!-- a campus building with tall columns -->
+      <path class="wall" d="M728 292h292v174H728z"/><path class="wall-dark" d="M716 274h316v22H716z"/>
+      <path class="glass" d="M752 312h244v42H752zM752 372h244v94H752z"/>
+      <path class="wall-dark" d="M742 296h16v170h-16zM802 296h16v170h-16zM862 296h16v170h-16zM922 296h16v170h-16zM982 296h16v170h-16z"/>
+      <path class="wall" d="M728 354h292v14H728z"/>
       <path class="hill-2" d="M0 490c190-70 420-90 700-50s520 20 740-40v220H0z"/>
       <path class="ground" d="M0 556c300-60 620-70 900-50s400 10 540-10v124H0z"/>
-      <!-- the flame tree -->
-      <path class="trunk" d="M1098 530c10-80 6-130-34-190l22-10c20 28 34 52 40 80 6-44 20-74 50-104l18 14c-38 46-46 110-36 210z"/>
-      <path class="leaf" d="M905 238c-14-48 30-84 72-78 14-46 78-62 118-34 34-36 104-32 126 10 44-14 98 12 100 58 44 8 62 62 28 90 6 40-46 62-82 44-34 30-94 28-120 0-34 26-94 22-116-8-40 20-96 4-98-34-32-4-44-28-28-48z"/>
-      <g clip-path="url(#crown)">
-        <path class="leaf-dark" d="M880 270c80 34 150 6 220 22s170 20 290-26v110H880z"/>
-        <g class="leaf-light"><circle cx="980" cy="196" r="26"/><circle cx="1070" cy="156" r="34"/><circle cx="1180" cy="150" r="28"/><circle cx="1264" cy="190" r="30"/><circle cx="1126" cy="222" r="22"/></g>
+      <path class="sand" d="M850 452c30 40 40 70 0 168h540c-60-70-260-112-420-168z"/>
+      <!-- the big tree -->
+      <path class="trunk" d="M1196 524c10-90 6-140-34-200l22-10c20 28 34 52 40 80 6-44 20-74 50-104l18 14c-38 46-46 120-36 220z"/>
+      <g transform="translate(66 6)">
+        <path class="leaf" d="M905 238c-14-48 30-84 72-78 14-46 78-62 118-34 34-36 104-32 126 10 44-14 98 12 100 58 44 8 62 62 28 90 6 40-46 62-82 44-34 30-94 28-120 0-34 26-94 22-116-8-40 20-96 4-98-34-32-4-44-28-28-48z"/>
+        <g clip-path="url(#crown)">
+          <path class="leaf-dark" d="M880 262c80 34 150 6 220 22s170 20 290-26v118H880z"/>
+          <g class="leaf-light"><circle cx="980" cy="196" r="26"/><circle cx="1070" cy="156" r="34"/><circle cx="1180" cy="150" r="28"/><circle cx="1264" cy="190" r="30"/><circle cx="1126" cy="222" r="22"/></g>
+        </g>
       </g>
-      <g class="petals"><path d="M960 420q8-8 14 2-8 8-14-2z"/><path d="M1240 452q8-8 14 2-8 8-14-2z"/><path d="M1010 512q8-8 14 2-8 8-14-2z"/><path d="M1296 540q8-8 14 2-8 8-14-2z"/><path d="M1190 566q8-8 14 2-8 8-14-2z"/></g>
-      <!-- two friends on a bench -->
-      <ellipse class="shade" cx="1130" cy="566" rx="190" ry="16"/>
-      <path class="bench" d="M980 500h210v12H980zM980 474h210v10H980zM996 470h10v92h-10zM1164 470h10v92h-10z"/>
-      <g transform="translate(-18 0)">
-        <path class="shirt-1" d="M1022 506v-50a27 27 0 0 1 54 0v50z"/><path class="legs" d="M1024 498h66a12 12 0 0 1 12 12v50h-18v-38h-60z"/>
-        <circle class="skin" cx="1051" cy="406" r="21"/><path class="hair" d="M1028 408c-4-30 42-36 46-6-12 2-20-4-26-10-2 10-6 14-12 16l2 26c-8-4-10-16-10-26z"/>
+      <!-- a hedge with red flowers -->
+      <path class="hedge" d="M1016 536c-34 0-34-40-6-46 4-14 20-26 40-20 12-22 48-22 58 0 16-18 46-14 54 6 14-20 48-20 58 2 18-16 46-10 54 8 16-14 44-10 50 8 16-14 44-10 52 8 20-10 50-6 64 12v18H1016z"/>
+      <g class="flower"><circle cx="1034" cy="508" r="6"/><circle cx="1078" cy="500" r="6"/><circle cx="1262" cy="512" r="6"/><circle cx="1312" cy="522" r="6"/><circle cx="1364" cy="528" r="6"/><circle cx="1410" cy="526" r="6"/><circle cx="1342" cy="508" r="5"/></g>
+      <!-- two students in uniform -->
+      <ellipse class="shade" cx="1146" cy="588" rx="190" ry="13"/>
+      <g class="tone-1" transform="translate(1052 258)">
+        <path class="arm" d="M-54 128l-10 40 28 36M54 128l10 40-28 36"/>
+        <path class="trousers" d="M-38 190h76l4 128H8L0 226l-8 92h-34z"/><path class="pocket" d="M-37 200l12 22M37 200l-12 22"/><path class="shoe" d="M-44 316h36v6q0 6-6 6h-30q-8 0-4-7zM44 316H8v6q0 6 6 6h30q8 0 4-7z"/>
+        <path class="shirt" d="M-14 74l-34 10q-10 4-13 14l-13 42 26 9 8-26-1 69h82l-1-69 8 26 26-9-13-42q-3-10-13-14l-34-10z"/>
+        <path class="fold" d="M-40 123l-3-20M40 123l3-20M0 96v94M-32 116h21v22h-21zM11 116h21v22H11zM-32 121l10 5 11-5M11 121l10 5 11-5"/>
+        <path class="skin" d="M-12 70h24v8L0 97l-12-19z"/><path class="collar" d="M-13 71L0 97l-10 8-13-29zM13 71L0 97l10 8 13-29z"/>
+        <path class="strap" d="M20 76l31 8 4 9-37-9zM-20 76l-31 8-4 9 37-9z"/><path class="stripe" d="M33 79.9V87.1M-33 79.9V87.1M40 81.7V88.8M-40 81.7V88.8M47 83.5V90.5M-47 83.5V90.5"/>
+        <path class="gold" d="M-21 99l4 4 5-1-3 4 2 5-8-2 -8 2 2-5-3-4 5 1z"/><path class="tag" d="M-32 111h21v5h-21z"/>
+        <path class="belt" d="M-39 187h78v9h-78z"/><path class="buckle" d="M-8 187H8v9H-8z"/>
+        <circle class="skin" cx="-26" cy="42" r="5"/><circle class="skin" cx="26" cy="42" r="5"/><path class="skin" d="M-25 32a25 25 0 0 1 50 0v14q0 28-25 28t-25-28z"/><path class="eyes" d="M-10 41v2M10 41v2"/><path class="brow" d="M-15 32q5-4 10-1M15 32q-5-4-10-1"/><path class="smile" d="M-8 55q8 8 16 0"/>
+        <path class="hair" d="M-27 40c-6-34 8-48 30-47 22 0 30 18 24 47-5-6-5-14-7-19-14 2-28-1-36-6-3 8-8 16-11 25z"/>
       </g>
-      <g transform="translate(14 0)">
-        <path class="shirt-2" d="M1110 506v-46a26 26 0 0 1 52 0v46z"/><path class="legs-2" d="M1160 498h-62a12 12 0 0 0-12 12v50h18v-38h56z"/>
-        <circle class="skin" cx="1134" cy="410" r="21"/><path class="hair" d="M1113 406c0-28 44-30 43 2-4 2-8-6-14-10-8 6-20 8-29 8z"/>
-        <path class="arm" d="M1120 468c-20 16-52 14-76 0"/>
+      <g class="tone-2" transform="translate(1218 264)">
+        <circle class="hair" cx="14" cy="-9" r="15"/>
+        <path class="arm" d="M-54 128l-10 38M54 128l10 38"/>
+        <path class="trousers" d="M-38 190h76l4 128H8L0 226l-8 92h-34z"/><path class="pocket" d="M-37 200l12 22M37 200l-12 22"/><path class="shoe" d="M-44 316h36v6q0 6-6 6h-30q-8 0-4-7zM44 316H8v6q0 6 6 6h30q8 0 4-7z"/>
+        <path class="shirt" d="M-14 74l-34 10q-10 4-13 14l-13 42 26 9 8-26-1 69h82l-1-69 8 26 26-9-13-42q-3-10-13-14l-34-10z"/>
+        <path class="fold" d="M-40 123l-3-20M40 123l3-20M0 96v94M-32 116h21v22h-21zM11 116h21v22H11zM-32 121l10 5 11-5M11 121l10 5 11-5"/>
+        <path class="skin" d="M-12 70h24v8L0 97l-12-19z"/><path class="collar" d="M-13 71L0 97l-10 8-13-29zM13 71L0 97l10 8 13-29z"/>
+        <path class="strap" d="M20 76l31 8 4 9-37-9zM-20 76l-31 8-4 9 37-9z"/><path class="stripe" d="M36 80.6V87.9M-36 80.6V87.9M44 82.7V89.8M-44 82.7V89.8"/>
+        <path class="gold" d="M-21 99l4 4 5-1-3 4 2 5-8-2 -8 2 2-5-3-4 5 1z"/><path class="tag" d="M-32 111h21v5h-21z"/>
+        <path class="belt" d="M-39 187h78v9h-78z"/><path class="buckle" d="M-8 187H8v9H-8z"/>
+        <circle class="skin" cx="-26" cy="42" r="5"/><circle class="skin" cx="26" cy="42" r="5"/><path class="skin" d="M-25 32a25 25 0 0 1 50 0v14q0 28-25 28t-25-28z"/><path class="eyes" d="M-10 41v2M10 41v2"/><path class="brow" d="M-15 32q5-4 10-1M15 32q-5-4-10-1"/><path class="smile" d="M-8 55q8 8 16 0"/>
+        <path class="hair" d="M-27 40C-32 6-14-6 0-6s32 12 27 46C22 32 20 24 16 16 4 24-12 24-18 20c-4 6-6 14-9 20z"/>
+        <path class="book" d="M-30 134h60v44h-60z"/><path class="page" d="M-22 143h44v6h-44z"/>
+        <path class="arm" d="M-64 167l40-8M64 167l-40 2"/>
       </g>
     </svg>
     <div class="hero-text">
