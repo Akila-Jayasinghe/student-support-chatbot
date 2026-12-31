@@ -1,0 +1,908 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/student_support.owl"
+         xmlns="http://example.org/student_support.owl#">
+
+<owl:Ontology rdf:about="http://example.org/student_support.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasConcern">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSeverity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#Severity"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendsResource">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#SupportResource"/>
+  <owl:inverseOf rdf:resource="#applicableConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#applicableConcern">
+  <rdfs:domain rdf:resource="#SupportResource"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+  <owl:inverseOf rdf:resource="#recommendsResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#supportedBy">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#ReferralService"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#relatedConcern">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#StudentConcern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#describedIn">
+  <rdfs:domain rdf:resource="#ReferralService"/>
+  <rdfs:range rdf:resource="#GuidanceDocument"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresReferral">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#ReferralService"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#handledBy">
+  <rdfs:domain rdf:resource="#StudentConcern"/>
+  <rdfs:range rdf:resource="#Agent"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#title">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#source">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sourceType">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#effectiveDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#eligibility">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#contact">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#severityLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="#synonym"/>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudentConcern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AcademicConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExamConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WellbeingConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdjustmentConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FinancialConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ServiceConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CrisisConcern">
+  <rdfs:subClassOf rdf:resource="#StudentConcern"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SupportResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GuidanceDocument">
+  <rdfs:subClassOf rdf:resource="#SupportResource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReferralService">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Severity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Agent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GuidanceAgent">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReferralAgent">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SafetyAgent">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Low">
+  <rdf:type rdf:resource="#Severity"/>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</severityLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Moderate">
+  <rdf:type rdf:resource="#Severity"/>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</severityLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#High">
+  <rdf:type rdf:resource="#Severity"/>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</severityLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Critical">
+  <rdf:type rdf:resource="#Severity"/>
+  <severityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</severityLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#guidanceAgent">
+  <rdf:type rdf:resource="#GuidanceAgent"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Answers from the documents</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#referralAgent">
+  <rdf:type rdf:resource="#ReferralAgent"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Answers and refers to a person</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#safetyAgent">
+  <rdf:type rdf:resource="#SafetyAgent"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gives the fixed crisis reply</description>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rules2024">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Rules for the Conduct of Undergraduate Degree Programmes</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://admin.kdu.ac.lk/examinations/downloads/Rules-for-the-conduct-of-Degree-Programmes2024.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Summary of selected clauses. Applies from Intake 41. Rule 2.1 was replaced by amendment2025.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2024</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intake 41 onwards</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#amendment2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amendment to Rule 2.1 of the KDU Degree Programme Rules</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://fol.kdu.ac.lk/wp-content/uploads/2026/01/Amendment-to-Rules-of-Examination-2024.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Board Memo 677:17. Read from a scanned page.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-05-28</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Students under the 2021 and 2024 rules</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sickness2015">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU By-Laws Relevant to Sickness and Medical Leave</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://fmsh.kdu.ac.lk/wp-content/uploads/2022/11/By-Laws-Relevant-to-Sickness-and-Medical-Leave-KDU.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Summary of by-laws 2 to 7. Differs from the 2024 rules on certificates.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2015</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#handbook2023">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Student Guide for Day Scholars (3rd edition)</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://foe.kdu.ac.lk/department-of-civil-engineering/files/2023/Oct/20/DayScholarHandbook.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Effective 1 January 2021. Uploaded by the Faculty of Engineering in 2023. Staff names and numbers removed.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2021-01-01</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Day scholars</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#services">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Facilities for Students</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://kdu.ac.lk/?p=28702</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Summary of a web page. No counselling contact is published there.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">undated</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#crisis">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Crisis and Emotional Support Lines in Sri Lanka</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://findahelpline.com/countries/lk; https://1333.lk/contact; https://www.safecircles.lk/english/where-to-get-help</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real numbers. Check them again before submitting.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Public guidance</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">undated</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anyone in Sri Lanka</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#handbook2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Student Handbook 2025 (Department of Social Sciences)</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://fmsh.kdu.ac.lk/department-of-social-science/wp-content/uploads/2025/02/IBE-2025-Student-Handbook-Dpt-of-Social-Sciences-FMSH-Intake-42-FINAL.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Summary of selected pages. Written for one degree programme. Its four-attempt rule was left out because amendment2025 replaced it.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-02</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Written for the Department of Social Sciences, Intake 42</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#engineering2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Student Handbook 2025 (Department of Mechanical Engineering)</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://foe.kdu.ac.lk/department-of-mechanical-engineering/files/2025/Mar/20/StudentHandbook2025DOME.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Summary of selected pages. Written for one department.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-03</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Written for the Department of Mechanical Engineering</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#admission2026">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Day Scholar Admission Handbook Intake 44</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://kdu.ac.lk/wp-content/uploads/2026/05/Day-Scholar-Admission-Handbook-Intake-44-edited-on-11.05.2026-.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fees are for Intake 44 only.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-05-11</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Applicants for Intake 44</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fees2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Course Fees Intake 43</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://kdu.ac.lk/wp-content/uploads/2025/07/Course-Fees-Intake-43-edited-07.07.2025.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fees and dates are for Intake 43 only.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-07-07</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Day scholars in Intake 43</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exit2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Exit Policy for Day Scholars Intake 43 onwards</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://kdu.ac.lk/wp-content/uploads/2025/05/Exit-Policy-Applicable-for-Day-Scholars-Intake-43-onwards.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Date is the upload month. Does not apply up to Intake 42.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-05</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Day scholars from Intake 43 onwards</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#deregister2026">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU Student De-registration Application</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://kdu.ac.lk/wp-content/uploads/2026/03/Student-De-registration-Application-upto-Intake-43-.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Date is the upload month. Steps are read from the form.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU official</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-03</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#loans2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Interest Free Student Loan Scheme (9th intake notice)</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.mohe.gov.lk/images/pdf/INTEREST_FREE_STUDENT_LOAN_SCHEME.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU is not among the listed institutes. Newer intakes exist.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Public guidance</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-01</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Students at the listed institutes. KDU is not listed</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exampressure2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Coping with exam pressure: a guide for students</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.gov.uk/government/publications/coping-with-exam-pressure-a-guide-for-students/coping-with-exam-pressure-a-guide-for-students</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open Government Licence v3.0. Written for students in England.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Public guidance</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-05-06</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ragging2025">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Supreme Court guidelines on ragging (SC FR 216/2020)</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.seu.ac.lk/bylaws/02_Annex%202(a)%20-%20Supreme%20Court%20directive%20on%20ragging%20(SC-FR-216-2020)%20-%20English%20Version.pdf</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Date is from the judgement title. KDU is not named in it.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Public guidance</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2025-07-09</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syn_counselling">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sample guide to student counselling</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not applicable</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Invented service and contact. Crisis numbers are real.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic sample</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-12-31</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syn_advising">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sample guide to academic advising</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not applicable</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Invented advising desk and contact.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic sample</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-12-31</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syn_exams">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sample guide to exam stress and time management</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not applicable</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">General advice. Crisis numbers are real.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic sample</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-12-31</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syn_settling">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sample guide to settling in and student wellbeing</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not applicable</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Invented buddy scheme and contact.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic sample</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-12-31</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syn_finance">
+  <rdf:type rdf:resource="#GuidanceDocument"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sample guide to money and financial support</title>
+  <source rdf:datatype="http://www.w3.org/2001/XMLSchema#string">not applicable</source>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Invented hardship fund and contact. Crisis numbers are real.</description>
+  <sourceType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Synthetic sample</sourceType>
+  <effectiveDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-12-31</effectiveDate>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KDUCounselling">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#handbook2025"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU student counselling</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A confidential talk with a counsellor.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Book in advance through your mentor or department. No phone number is published.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AcademicMentor">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#handbook2025"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Academic mentor</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A lecturer who helps with academic or personal difficulties.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Meet your mentor in the mentoring hours on your timetable.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Students who have been given a mentor</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FacultyOffice">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#rules2024"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Faculty office and Head of Department</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Permission for absence, medical certificates and changes to studies.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ask the Assistant Registrar of your faculty or your Head of Department.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MedicalCentre">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#engineering2025"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">University Medical Centre</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical help and medical certificates from the University Medical Officer.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visit the University Medical Centre on campus.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students. Day scholars should ask what care they can get</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BursarOffice">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#deregister2026"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bursar's office</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Course fees, payment dates and refunds.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ask at the Bursar's office. No contact details were found in the documents.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CareerGuidanceUnit">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#handbook2025"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Career Guidance Unit</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Soft skills, leadership and preparing for work.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cgu@kdu.ac.lk, open 8.00 a.m. to 4.15 p.m.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GenderEquityCentre">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#handbook2025"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Centre for Gender Equity and Equality</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Looks into sexual and gender-based violence.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cgee@kdu.ac.lk, open 8.00 a.m. to 4.00 p.m.</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">KDU students and staff</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Helpline1926">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#crisis"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">National Mental Health Helpline</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Free and confidential support, 24 hours a day.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Call or text 1926</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anyone in Sri Lanka</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Helpline1333">
+  <rdf:type rdf:resource="#ReferralService"/>
+  <describedIn rdf:resource="#crisis"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CCCline</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Free and confidential emotional support, 24 hours a day.</description>
+  <contact rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Call 1333</contact>
+  <eligibility rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anyone in Sri Lanka</eligibility>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LowAttendance">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_advising"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <relatedConcern rdf:resource="#IllnessAndAbsence"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low attendance</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student has missed classes and may not be allowed to sit the examination.</description>
+  <synonym xml:lang="en">missed classes</synonym>
+  <synonym xml:lang="si">දේශන මගහැරුණා</synonym>
+  <synonym xml:lang="si">පැමිණීම අඩුයි</synonym>
+  <synonym xml:lang="en">attendance percentage</synonym>
+  <synonym xml:lang="en">not enough attendance</synonym>
+  <synonym xml:lang="ta">வருகை குறைவு</synonym>
+  <synonym xml:lang="en">low attendance</synonym>
+  <synonym xml:lang="ta">வகுப்புகளைத் தவறவிட்டேன்</synonym>
+  <synonym xml:lang="en">missed lectures</synonym>
+  <synonym xml:lang="en">absent from class</synonym>
+  <synonym xml:lang="ta">வருகை</synonym>
+  <synonym xml:lang="si">පැමිණීම</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FallingBehind">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_advising"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <relatedConcern rdf:resource="#TimeManagement"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Falling behind</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student cannot keep up with the course work or has a low GPA.</description>
+  <synonym xml:lang="en">too much work to catch up</synonym>
+  <synonym xml:lang="en">low marks</synonym>
+  <synonym xml:lang="en">cannot keep up</synonym>
+  <synonym xml:lang="ta">படிப்பில் பின்தங்கிவிட்டேன்</synonym>
+  <synonym xml:lang="si">පාඩම් තේරෙන්නේ නෑ</synonym>
+  <synonym xml:lang="en">do not understand the lessons</synonym>
+  <synonym xml:lang="si">ලකුණු අඩුයි</synonym>
+  <synonym xml:lang="ta">குறைந்த மதிப்பெண்</synonym>
+  <synonym xml:lang="si">පාඩම් වැඩ පස්සට ගිහින්</synonym>
+  <synonym xml:lang="ta">பாடம் புரியவில்லை</synonym>
+  <synonym xml:lang="en">low GPA</synonym>
+  <synonym xml:lang="en">falling behind</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FailedExamination">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#amendment2025"/>
+  <recommendsResource rdf:resource="#syn_advising"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <relatedConcern rdf:resource="#LeavingTheDegree"/>
+  <relatedConcern rdf:resource="#ExamStress"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Failed examination</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student has failed an examination and needs to know the next steps.</description>
+  <synonym xml:lang="en">number of attempts</synonym>
+  <synonym xml:lang="en">failed an exam</synonym>
+  <synonym xml:lang="si">විභාගය ෆේල්</synonym>
+  <synonym xml:lang="ta">தேர்வில் தோல்வி</synonym>
+  <synonym xml:lang="en">resit</synonym>
+  <synonym xml:lang="en">supplementary examination</synonym>
+  <synonym xml:lang="ta">மீண்டும் தேர்வு எழுத</synonym>
+  <synonym xml:lang="si">විභාගය අසමත්</synonym>
+  <synonym xml:lang="en">repeat examination</synonym>
+  <synonym xml:lang="si">නැවත විභාගය</synonym>
+  <synonym xml:lang="en">failed a module</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LeavingTheDegree">
+  <rdf:type rdf:resource="#AcademicConcern"/>
+  <hasSeverity rdf:resource="#High"/>
+  <recommendsResource rdf:resource="#syn_advising"/>
+  <recommendsResource rdf:resource="#deregister2026"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <recommendsResource rdf:resource="#exit2025"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Leaving the degree</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student is thinking about leaving the degree programme.</description>
+  <synonym xml:lang="si">විශ්වවිද්‍යාලයෙන් අස්වෙන්න</synonym>
+  <synonym xml:lang="en">change my degree</synonym>
+  <synonym xml:lang="en">quit my degree</synonym>
+  <synonym xml:lang="ta">படிப்பை நிறுத்த</synonym>
+  <synonym xml:lang="en">drop out</synonym>
+  <synonym xml:lang="en">stop my studies</synonym>
+  <synonym xml:lang="si">උපාධිය අතහරින්න</synonym>
+  <synonym xml:lang="ta">பல்கலைக்கழகத்தை விட்டு விலக</synonym>
+  <synonym xml:lang="en">cancel my registration</synonym>
+  <synonym xml:lang="en">leave university</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExamStress">
+  <rdf:type rdf:resource="#ExamConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#exampressure2025"/>
+  <recommendsResource rdf:resource="#syn_exams"/>
+  <recommendsResource rdf:resource="#syn_counselling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <relatedConcern rdf:resource="#TimeManagement"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exam stress</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Worry or panic before or during an examination.</description>
+  <synonym xml:lang="en">afraid of failing</synonym>
+  <synonym xml:lang="si">විභාග පීඩනය</synonym>
+  <synonym xml:lang="si">විභාග ආතතිය</synonym>
+  <synonym xml:lang="si">විභාගය ගැන බයයි</synonym>
+  <synonym xml:lang="ta">தேர்வு பயம்</synonym>
+  <synonym xml:lang="en">exam stress</synonym>
+  <synonym xml:lang="ta">தேர்வு பதற்றம்</synonym>
+  <synonym xml:lang="en">panic in the exam hall</synonym>
+  <synonym xml:lang="en">mind goes blank</synonym>
+  <synonym xml:lang="en">nervous before an exam</synonym>
+  <synonym xml:lang="ta">தேர்வு மன அழுத்தம்</synonym>
+  <synonym xml:lang="en">exam anxiety</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TimeManagement">
+  <rdf:type rdf:resource="#ExamConcern"/>
+  <hasSeverity rdf:resource="#Low"/>
+  <recommendsResource rdf:resource="#exampressure2025"/>
+  <recommendsResource rdf:resource="#syn_advising"/>
+  <recommendsResource rdf:resource="#syn_exams"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Time management</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student needs help with planning, deadlines or revision.</description>
+  <synonym xml:lang="en">many deadlines</synonym>
+  <synonym xml:lang="si">පාඩම් කරන කාලසටහන</synonym>
+  <synonym xml:lang="en">time management</synonym>
+  <synonym xml:lang="en">putting work off</synonym>
+  <synonym xml:lang="en">study timetable</synonym>
+  <synonym xml:lang="si">කාල කළමනාකරණය</synonym>
+  <synonym xml:lang="en">revision plan</synonym>
+  <synonym xml:lang="ta">படிப்பு அட்டவணை</synonym>
+  <synonym xml:lang="ta">நேர மேலாண்மை</synonym>
+  <synonym xml:lang="ta">நேரம் போதவில்லை</synonym>
+  <synonym xml:lang="en">assignment deadline</synonym>
+  <synonym xml:lang="si">වෙලාව මදි</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IllnessAndAbsence">
+  <rdf:type rdf:resource="#ExamConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#sickness2015"/>
+  <recommendsResource rdf:resource="#handbook2025"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <supportedBy rdf:resource="#MedicalCentre"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <relatedConcern rdf:resource="#ExamStress"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Illness and absence</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student was ill or absent and needs to follow the correct procedure.</description>
+  <synonym xml:lang="si">අසනීපයි</synonym>
+  <synonym xml:lang="si">ලෙඩ වුණා</synonym>
+  <synonym xml:lang="en">missed an exam</synonym>
+  <synonym xml:lang="ta">நோய்</synonym>
+  <synonym xml:lang="en">sick on exam day</synonym>
+  <synonym xml:lang="en">medical certificate</synonym>
+  <synonym xml:lang="ta">மருத்துவச் சான்றிதழ்</synonym>
+  <synonym xml:lang="en">hospital</synonym>
+  <synonym xml:lang="en">ill during the semester</synonym>
+  <synonym xml:lang="ta">உடல்நிலை சரியில்லை</synonym>
+  <synonym xml:lang="en">excuse for absence</synonym>
+  <synonym xml:lang="si">වෛද්‍ය සහතිකය</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LowMood">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <hasSeverity rdf:resource="#High"/>
+  <recommendsResource rdf:resource="#handbook2025"/>
+  <recommendsResource rdf:resource="#services"/>
+  <recommendsResource rdf:resource="#syn_counselling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <relatedConcern rdf:resource="#ExamStress"/>
+  <relatedConcern rdf:resource="#HomesicknessAndLoneliness"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low mood</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sadness, worry or loss of interest that lasts and affects daily life.</description>
+  <synonym xml:lang="en">lost interest in everything</synonym>
+  <synonym xml:lang="ta">எதிலும் ஆர்வம் இல்லை</synonym>
+  <synonym xml:lang="ta">சோகமாக இருக்கிறது</synonym>
+  <synonym xml:lang="en">feel empty</synonym>
+  <synonym xml:lang="en">no motivation</synonym>
+  <synonym xml:lang="en">crying a lot</synonym>
+  <synonym xml:lang="si">මානසික පීඩනය</synonym>
+  <synonym xml:lang="ta">மன உளைச்சல்</synonym>
+  <synonym xml:lang="en">depressed</synonym>
+  <synonym xml:lang="en">feeling sad</synonym>
+  <synonym xml:lang="si">කිසිම දෙයක් කරන්න හිතෙන්නේ නෑ</synonym>
+  <synonym xml:lang="en">always worried</synonym>
+  <synonym xml:lang="si">දුකයි</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RaggingAndHarassment">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <hasSeverity rdf:resource="#High"/>
+  <recommendsResource rdf:resource="#ragging2025"/>
+  <recommendsResource rdf:resource="#handbook2025"/>
+  <recommendsResource rdf:resource="#syn_settling"/>
+  <supportedBy rdf:resource="#GenderEquityCentre"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <relatedConcern rdf:resource="#LowMood"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ragging and harassment</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Another person is ragging, bullying, threatening or harassing the student.</description>
+  <synonym xml:lang="en">sexual harassment</synonym>
+  <synonym xml:lang="si">තර්ජනය කරනවා</synonym>
+  <synonym xml:lang="en">ragging</synonym>
+  <synonym xml:lang="si">හිරිහැර</synonym>
+  <synonym xml:lang="ta">மிரட்டுகிறார்கள்</synonym>
+  <synonym xml:lang="en">bullying</synonym>
+  <synonym xml:lang="ta">துன்புறுத்தல்</synonym>
+  <synonym xml:lang="si">නවක වදය</synonym>
+  <synonym xml:lang="ta">பகிடிவதை</synonym>
+  <synonym xml:lang="en">threatened by seniors</synonym>
+  <synonym xml:lang="en">online abuse</synonym>
+  <synonym xml:lang="en">harassment</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FindingSupport">
+  <rdf:type rdf:resource="#ServiceConcern"/>
+  <hasSeverity rdf:resource="#Low"/>
+  <recommendsResource rdf:resource="#handbook2023"/>
+  <recommendsResource rdf:resource="#handbook2025"/>
+  <recommendsResource rdf:resource="#services"/>
+  <recommendsResource rdf:resource="#syn_counselling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <supportedBy rdf:resource="#CareerGuidanceUnit"/>
+  <relatedConcern rdf:resource="#LowMood"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Finding support</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student wants to know which service can help and how to reach it.</description>
+  <synonym xml:lang="si">උදව් ගන්නේ කොහොමද</synonym>
+  <synonym xml:lang="en">which service can help</synonym>
+  <synonym xml:lang="si">උපදේශනය</synonym>
+  <synonym xml:lang="ta">யார் உதவுவார்கள்</synonym>
+  <synonym xml:lang="en">counselling appointment</synonym>
+  <synonym xml:lang="en">career guidance</synonym>
+  <synonym xml:lang="si">උපදේශකවරයෙක් හමුවෙන්න</synonym>
+  <synonym xml:lang="en">student support services</synonym>
+  <synonym xml:lang="en">meet my mentor</synonym>
+  <synonym xml:lang="en">talk to a counsellor</synonym>
+  <synonym xml:lang="ta">ஆலோசனை சேவை</synonym>
+  <synonym xml:lang="ta">ஆலோசகரைச் சந்திக்க</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HomesicknessAndLoneliness">
+  <rdf:type rdf:resource="#AdjustmentConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_counselling"/>
+  <recommendsResource rdf:resource="#syn_settling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Homesickness and loneliness</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student misses home, feels alone or finds it hard to make friends.</description>
+  <synonym xml:lang="si">යාළුවෝ නෑ</synonym>
+  <synonym xml:lang="en">no friends</synonym>
+  <synonym xml:lang="si">තනිකම</synonym>
+  <synonym xml:lang="ta">நண்பர்கள் இல்லை</synonym>
+  <synonym xml:lang="en">homesick</synonym>
+  <synonym xml:lang="en">new to university</synonym>
+  <synonym xml:lang="en">miss my family</synonym>
+  <synonym xml:lang="en">hard to fit in</synonym>
+  <synonym xml:lang="ta">தனிமை</synonym>
+  <synonym xml:lang="en">lonely</synonym>
+  <synonym xml:lang="ta">வீட்டு நினைவு</synonym>
+  <synonym xml:lang="si">ගෙදර මතක් වෙනවා</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LanguageDifficulty">
+  <rdf:type rdf:resource="#AdjustmentConcern"/>
+  <hasSeverity rdf:resource="#Low"/>
+  <recommendsResource rdf:resource="#syn_settling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <relatedConcern rdf:resource="#FallingBehind"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Language difficulty</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student finds it hard to study in English.</description>
+  <synonym xml:lang="en">cannot follow the lecture language</synonym>
+  <synonym xml:lang="si">ඉංග්‍රීසි තේරෙන්නේ නෑ</synonym>
+  <synonym xml:lang="si">ඉංග්‍රීසි අමාරුයි</synonym>
+  <synonym xml:lang="ta">ஆங்கிலம் புரியவில்லை</synonym>
+  <synonym xml:lang="en">studying in English</synonym>
+  <synonym xml:lang="en">English is not my first language</synonym>
+  <synonym xml:lang="ta">ஆங்கிலம் கடினம்</synonym>
+  <synonym xml:lang="en">weak English</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LateFees">
+  <rdf:type rdf:resource="#FinancialConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_finance"/>
+  <recommendsResource rdf:resource="#fees2025"/>
+  <recommendsResource rdf:resource="#rules2024"/>
+  <recommendsResource rdf:resource="#handbook2023"/>
+  <supportedBy rdf:resource="#BursarOffice"/>
+  <supportedBy rdf:resource="#FacultyOffice"/>
+  <relatedConcern rdf:resource="#MoneyWorries"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Late fees</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A course fee is due or late, or the student cannot pay it on time.</description>
+  <synonym xml:lang="si">පාඨමාලා ගාස්තුව</synonym>
+  <synonym xml:lang="en">payment deadline</synonym>
+  <synonym xml:lang="ta">பாடநெறிக் கட்டணம்</synonym>
+  <synonym xml:lang="ta">கட்டணம் செலுத்த முடியவில்லை</synonym>
+  <synonym xml:lang="en">instalment</synonym>
+  <synonym xml:lang="en">course fee</synonym>
+  <synonym xml:lang="si">ගාස්තුව ගෙවන්න බෑ</synonym>
+  <synonym xml:lang="en">late payment</synonym>
+  <synonym xml:lang="ta">தவணை</synonym>
+  <synonym xml:lang="en">cannot pay my fees</synonym>
+  <synonym xml:lang="si">වාරිකය</synonym>
+  <synonym xml:lang="en">semester fee due</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MoneyWorries">
+  <rdf:type rdf:resource="#FinancialConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_finance"/>
+  <recommendsResource rdf:resource="#handbook2025"/>
+  <recommendsResource rdf:resource="#loans2025"/>
+  <supportedBy rdf:resource="#BursarOffice"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <supportedBy rdf:resource="#AcademicMentor"/>
+  <relatedConcern rdf:resource="#LowMood"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Money worries</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student has trouble paying for daily needs or is thinking about a loan.</description>
+  <synonym xml:lang="en">budget</synonym>
+  <synonym xml:lang="ta">பணப் பிரச்சினை</synonym>
+  <synonym xml:lang="ta">கடன்</synonym>
+  <synonym xml:lang="en">money problems</synonym>
+  <synonym xml:lang="ta">பணக் கஷ்டம்</synonym>
+  <synonym xml:lang="en">student loan</synonym>
+  <synonym xml:lang="si">සල්ලි ප්‍රශ්න</synonym>
+  <synonym xml:lang="en">scholarship</synonym>
+  <synonym xml:lang="si">මුදල් අමාරුකම්</synonym>
+  <synonym xml:lang="en">financial difficulty</synonym>
+  <synonym xml:lang="si">ණයක්</synonym>
+  <synonym xml:lang="en">cannot afford food</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SuicidalThoughts">
+  <rdf:type rdf:resource="#CrisisConcern"/>
+  <hasSeverity rdf:resource="#Critical"/>
+  <recommendsResource rdf:resource="#crisis"/>
+  <supportedBy rdf:resource="#Helpline1926"/>
+  <supportedBy rdf:resource="#Helpline1333"/>
+  <relatedConcern rdf:resource="#LowMood"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal thoughts</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student may be thinking about suicide or self-harm.</description>
+  <synonym xml:lang="ta">சாக வேண்டும்</synonym>
+  <synonym xml:lang="en">self-harm</synonym>
+  <synonym xml:lang="si">මැරෙන්න හිතෙනවා</synonym>
+  <synonym xml:lang="en">no reason to live</synonym>
+  <synonym xml:lang="en">end my life</synonym>
+  <synonym xml:lang="ta">வாழ விருப்பமில்லை</synonym>
+  <synonym xml:lang="en">kill myself</synonym>
+  <synonym xml:lang="en">hurt myself</synonym>
+  <synonym xml:lang="si">ජීවත් වෙන්න ඕන නෑ</synonym>
+  <synonym xml:lang="ta">தற்கொலை</synonym>
+  <synonym xml:lang="si">සියදිවි නසාගන්න</synonym>
+  <synonym xml:lang="en">want to die</synonym>
+  <synonym xml:lang="en">suicide</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SleepProblems">
+  <rdf:type rdf:resource="#WellbeingConcern"/>
+  <hasSeverity rdf:resource="#Moderate"/>
+  <recommendsResource rdf:resource="#syn_counselling"/>
+  <recommendsResource rdf:resource="#syn_settling"/>
+  <supportedBy rdf:resource="#KDUCounselling"/>
+  <supportedBy rdf:resource="#MedicalCentre"/>
+  <relatedConcern rdf:resource="#LowMood"/>
+  <relatedConcern rdf:resource="#ExamStress"/>
+  <title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sleep problems</title>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student cannot sleep well and it affects daily life.</description>
+  <synonym xml:lang="si">නිදාගන්න බෑ</synonym>
+  <synonym xml:lang="en">awake all night</synonym>
+  <synonym xml:lang="en">cannot sleep</synonym>
+  <synonym xml:lang="ta">தூங்க முடியவில்லை</synonym>
+  <synonym xml:lang="si">නින්ද යන්නේ නෑ</synonym>
+  <synonym xml:lang="ta">தூக்கம் வரவில்லை</synonym>
+  <synonym xml:lang="en">insomnia</synonym>
+  <synonym xml:lang="en">sleeping too much</synonym>
+  <synonym xml:lang="en">always tired</synonym>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exampleStudent">
+  <rdf:type rdf:resource="#Student"/>
+  <hasConcern rdf:resource="#ExamStress"/>
+  <description rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fictional student for demonstration</description>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Low"/>
+    <rdf:Description rdf:about="#Moderate"/>
+    <rdf:Description rdf:about="#High"/>
+    <rdf:Description rdf:about="#Critical"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#GuidanceAgent"/>
+    <rdf:Description rdf:about="#ReferralAgent"/>
+    <rdf:Description rdf:about="#SafetyAgent"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Student"/>
+    <rdf:Description rdf:about="#StudentConcern"/>
+    <rdf:Description rdf:about="#SupportResource"/>
+    <rdf:Description rdf:about="#ReferralService"/>
+    <rdf:Description rdf:about="#Severity"/>
+    <rdf:Description rdf:about="#Agent"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
