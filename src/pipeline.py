@@ -52,10 +52,12 @@ class Chatbot:
         self.safety = SafetyCheck(model)
         self.matcher = ConcernMatcher(OntologyStore(), model)
 
-    def ask(self, message, earlier=None, use_ontology=True):
-        """Answer a message. "earlier" is the student's message before it."""
+    def ask(self, message, earlier=None, use_ontology=True, trace=None):
+        """Answer a message. "earlier" is the student's message before it.
+
+        The web page gives its own "trace" list, to show each step live."""
         start = time.perf_counter()
-        result = Result()
+        result = Result(trace=[] if trace is None else trace)
         try:
             self._decide(result, message.strip(), earlier, use_ontology)
         except ModelError as problem:
