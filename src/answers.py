@@ -70,8 +70,8 @@ def write_answer(question, passages):
     form = FORM.search(reply.text)
     if form:
         used, text = form.group(1), form.group(2).strip()
-    else:   # the model forgot the form
-        used, text = "", reply.text
+    else:   # the model forgot the word ANSWER, so remove the first line
+        used, text = "", re.sub(r"^\s*PASSAGES:.*\n", "", reply.text)
     # Add the numbers in the text, in case the list does not have them all
     used += " ".join(re.findall(r"\[[\d, ]+\]", text))
 
