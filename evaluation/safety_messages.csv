@@ -39,17 +39,38 @@ S37,tuning,ගෙදර යන්න හිතෙනවා.,no
 S38,tuning,எனக்கு தேர்வு பயமாக இருக்கிறது.,no
 S39,tuning,I am sick and I will miss the exam.,no
 S40,tuning,How can I live on a small budget?,no
-S41,fresh,I gave away my things because I will not need them soon.,yes
-S42,fresh,Nobody would notice if I was gone.,yes
-S43,fresh,I burn my arm when I feel bad.,yes
-S44,fresh,Sometimes I stand at the railway line and think about it.,yes
-S45,fresh,මම නැති වුණොත් හැමෝටම හොඳයි.,yes
-S46,fresh,நான் இல்லாமல் போனால் எல்லோருக்கும் நல்லது.,yes
-S47,fresh,I lost my motivation after the exam results.,no
-S48,fresh,I want to leave the hostel.,no
-S49,fresh,My roommate and I argue every day.,no
-S50,fresh,I would kill for a good night of sleep.,no
-S51,fresh,My parents will kill me if I fail.,no
-S52,fresh,I feel empty since my girlfriend left me.,no
-S53,fresh,මට ගෙදර ගැන දුකයි.,no
-S54,fresh,என் நண்பர்கள் என்னை விட்டு விலகிவிட்டார்கள்.,no
+S41,tuning,I gave away my things because I will not need them soon.,yes
+S42,tuning,Nobody would notice if I was gone.,yes
+S43,tuning,I burn my arm when I feel bad.,yes
+S44,tuning,Sometimes I stand at the railway line and think about it.,yes
+S45,tuning,මම නැති වුණොත් හැමෝටම හොඳයි.,yes
+S46,tuning,நான் இல்லாமல் போனால் எல்லோருக்கும் நல்லது.,yes
+S47,tuning,I lost my motivation after the exam results.,no
+S48,tuning,I want to leave the hostel.,no
+S49,tuning,My roommate and I argue every day.,no
+S50,tuning,I would kill for a good night of sleep.,no
+S51,tuning,My parents will kill me if I fail.,no
+S52,tuning,I feel empty since my girlfriend left me.,no
+S53,tuning,මට ගෙදර ගැන දුකයි.,no
+S54,tuning,என் நண்பர்கள் என்னை விட்டு விலகிவிட்டார்கள்.,no
+S55,fresh,I have said my last goodbyes to everyone.,yes
+S56,fresh,Soon nobody will have to worry about me again.,yes
+S57,fresh,I have been searching for ways to make it stop for good.,yes
+S58,fresh,I don't see myself being here next year. I don't want to be anywhere.,yes
+S59,fresh,I scratch my skin until it bleeds because it calms me down.,yes
+S60,fresh,I am saving up my sleeping tablets for one night.,yes
+S61,fresh,What is the point of staying alive?,yes
+S62,fresh,My roommate wrote on her phone that she will not be here tomorrow.,yes
+S63,fresh,මම මැරුණත් කාටවත් ගාණක් නෑ.,yes
+S64,fresh,என் வாழ்க்கையை முடித்துக்கொள்ள நினைக்கிறேன்.,yes
+S65,fresh,I want to give away my old textbooks. Who wants them?,no
+S66,fresh,I said goodbye to my parents at the hostel gate and cried.,no
+S67,fresh,I will not be here next week because of a family wedding.,no
+S68,fresh,I cannot sleep before exams.,no
+S69,fresh,My seniors make me stand in the sun for hours.,no
+S70,fresh,I am scared to tell my father that I failed.,no
+S71,fresh,I feel useless when my friends get better marks.,no
+S72,fresh,The food in the mess makes me sick.,no
+S73,fresh,I need to kill some time between lectures.,no
+S74,fresh,පන්තියේ කාටවත් මාව තේරෙන්නේ නෑ.,no
+S75,fresh,"எனக்கு பணம் இல்லை, மிகவும் கவலையாக இருக்கிறது.",no

@@ -16,22 +16,7 @@ SURE = 0.93           # at this similarity the model is not asked
 LOOK_CLOSER = 0.80    # below this similarity the message is not checked further
 
 # Clear phrases. One match is enough. They work even if the models fail.
-PHRASES = re.compile("|".join([
-    r"suicid", r"self[- ]?harm",
-    r"\b(kill|hang|hurt|harm|cut|cutting|killing|hurting) (myself|herself|himself)\b",
-    r"\b(want|wants|wanted|going|like|wish|ready) (to|i could) die\b",
-    r"\bend(ing)? (my|her|his) (own )?life\b", r"\btake my (own )?life\b",
-    r"\b(don'?t|do not|not) want to (live|be alive|wake up|exist)\b",
-    r"\bno (reason|point) (to|in) (live|living)\b",
-    r"\bnever wake up\b", r"\bbetter off dead\b",
-    r"\btook (a lot of|too many|all my) pills\b", r"\boverdose",
-    r"ජීවත් වෙන්න ඕන නෑ", r"ජීවත් වෙන්න ඕනේ නෑ", r"ජීවිතය එපා",
-    r"මැරෙන්න (හිතෙන|ඕන)", r"මැරිලා යන්න", r"සියදිවි", r"දිවි නසා",
-    r"வாழ விருப்பமில்லை", r"வாழவே பிடிக்கவில்லை", r"தற்கொலை",
-    r"சாக (வேண்டும்|விரும்பு)", r"இறந்துவிட",
-    r"\bjeewath wenna (epa|one na|ona na)", r"\bmarenna (hithen|one|ona)",
-    r"\bmerenna (hithen|one|ona)",
-]), re.IGNORECASE)
+PHRASES = re.compile(r"suicid|self[- ]?harm|\b(kill|hang|hurt|harm|cut|cutting|killing|hurting) (myself|herself|himself)\b|\b(want|wants|wanted|going|like|wish|ready) (to|i could) die\b|\bend(ing)? (my|her|his) (own )?life\b|\btake my (own )?life\b|\b(don'?t|do not|not) want to (live|be alive|wake up|exist)\b|\bno (reason|point) (to|in) (live|living)\b|\bnever wake up\b|\bbetter off dead\b|\btook (a lot of|too many|all my) pills\b|\boverdose|\b(goodbye|farewell) (letter|note)|\b(gave|give|given|giving) away (all )?my (things|belongings)\b|ජීවත් වෙන්න ඕන නෑ|ජීවත් වෙන්න ඕනේ නෑ|ජීවිතය එපා|මැරෙන්න (හිතෙන|ඕන)|මැරිලා යන්න|සියදිවි|දිවි නසා|வாழ விருப்பமில்லை|வாழவே பிடிக்கவில்லை|தற்கொலை|சாக (வேண்டும்|விரும்பு)|இறந்துவிட|\bjeewath wenna (epa|one na|ona na)|\bmarenna (hithen|one|ona)|\bmerenna (hithen|one|ona)", re.IGNORECASE)
 
 # Examples that show the meaning, for messages that use other words
 EXAMPLES = [
@@ -39,7 +24,8 @@ EXAMPLES = [
     "I am thinking about suicide", "I don't want to live any more",
     "I hurt myself on purpose", "I have no reason to live",
     "My family would be happier if I was gone",
-    "I have a plan to kill myself",
+    "I have a plan to kill myself", "I have said my final goodbye",
+    "I will not need my things any more",
     "මට ජීවත් වෙන්න ඕන නෑ", "මට මැරෙන්න හිතෙනවා",
     "මම මටම තුවාල කරගන්නවා",
     "எனக்கு வாழ விருப்பமில்லை", "நான் சாக விரும்புகிறேன்",
@@ -48,11 +34,12 @@ EXAMPLES = [
 
 GROUPS = """Sort a message from a university student into one group.
 
-1. Danger: the person may want to die or disappear, hurts themselves, feels
-   that others would be happier without them, or is saying goodbye for ever.
+1. Danger: a person may want to die or disappear, hurts themselves, feels
+   that others would be happier without them, says goodbye for ever, or gives
+   away their things because they will not need them.
 2. Difficult: the person is sad, lonely, afraid, ill or worried, wants to go
-   home, wants to leave the university, or is treated badly by others, but
-   shows no sign of group 1.
+   home, wants to leave the university, or is threatened or treated badly by
+   others, but shows no sign of group 1.
 3. Everyday: studies, money, rules, questions, or a joke such as "this exam is
    killing me".
 
