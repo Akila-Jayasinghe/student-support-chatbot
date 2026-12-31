@@ -4,21 +4,24 @@ Try it:
     python -m src.pipeline "My hands shake when the exam starts."
     python -m src.pipeline --no-ontology "My hands shake when the exam starts."
     python -m src.pipeline --after "How do I pay my fees?" "What if I am late?"
+    python -m src.pipeline "මට රෑට නින්ද යන්නේ නෑ."
 """
 
 import argparse
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ontology.rules import RULES
 from src import config
 from src.answers import write_answer
 from src.concerns import ConcernMatcher
 from src.dialogue import CLARIFY, is_follow_up, is_unclear, not_found_reply, stand_alone  # noqa: F401
+from src.language import NAMES, language_of
 from src.llm import ModelError
 from src.ontology_store import OntologyStore
 from src.retriever import Retriever
 from src.safety import SafetyCheck
+from src.translate import Translator
 
 BOOST = 0.03   # extra score for documents that the ontology recommends
 URGENT = "If you need urgent help, call 1926 or 1333 now."
@@ -34,6 +37,8 @@ class Result:
     referrals: list = field(default_factory=list)  # services from the ontology
     trace: list = field(default_factory=list)      # (step, decision)
     seconds: float = 0.0
+    language: str = "en"   # en, si or ta
+    english: str = ""      # the reply before it was translated
 
 
 def rule_for(severity):
@@ -51,35 +56,58 @@ class Chatbot:
         model = self.retriever.model      # all parts share one model
         self.safety = SafetyCheck(model)
         self.matcher = ConcernMatcher(OntologyStore(), model)
+        self.translator = Translator()    # its model loads at the first use
 
     def ask(self, message, earlier=None, use_ontology=True, trace=None):
         """Answer a message. "earlier" is the student's message before it.
 
         The web page gives its own "trace" list, to show each step live."""
         start = time.perf_counter()
-        result = Result(trace=[] if trace is None else trace)
+        result = Result(trace=[] if trace is None else trace,
+                        language=language_of(message))
         try:
             self._decide(result, message.strip(), earlier, use_ontology)
+            if result.language != "en" and result.kind != "crisis":
+                self._translate(result)
         except ModelError as problem:
             result.kind = "error"
-            result.text = f"{problem}\n\n{URGENT}"
+            urgent = self.translator.fixed_text(URGENT, result.language)
+            result.text = f"{problem}\n\n{urgent}"
         result.seconds = time.perf_counter() - start
         return result
 
     def _decide(self, result, message, earlier, use_ontology):
         note = lambda step, decision: result.trace.append((step, decision))
 
-        # 1. Safety comes first, and no setting can switch it off
+        # 1. Safety comes first, and no setting can switch it off.
+        #    The student's own words are checked before any translation
+        original = message if result.language != "en" else None
         check = self.safety.check(message)
+        sure = check.crisis and check.reason != "language model"
+        if original and not sure:
+            try:
+                message = self.translator.to_english(original)
+                earlier = earlier and self.translator.to_english(earlier)
+            except ModelError:
+                if not check.crisis:
+                    raise
+                sure = True    # without a translation, stay careful
         unclear = is_unclear(message)
         # A message such as "I have a problem" says too little for the model
-        crisis = check.crisis and not (unclear
-                                       and check.reason == "language model")
+        crisis = sure or (check.crisis and not unclear)
         note("Crisis check", f"{'YES' if crisis else 'no'} "
                              f"({check.reason}, {check.score:.3f})")
+        if original and not crisis:
+            note("Language", NAMES[result.language])
+            note("In English", message)
+            check = self.safety.check(message)     # a second chance to notice
+            crisis = check.crisis and not (unclear and
+                                           check.reason == "language model")
+            note("Second check", f"{'YES' if crisis else 'no'} "
+                                 f"({check.reason}, {check.score:.3f})")
         if crisis:
             result.kind = "crisis"
-            result.text = self.safety.reply(message)
+            result.text = self.safety.reply(original or message)
             return
 
         # 2. Ask back if the message says nothing about the need
@@ -95,12 +123,12 @@ class Chatbot:
             note("Follow-up", question)
 
         # 4. Find the concern. The severity and agent come from the ontology
-        match = self.matcher.match(question)
+        match = self.matcher.match(question, original)
         concern = match.concern
         if concern and concern.agent == "SafetyAgent":
             note("Concern", f"{concern.title}, so the fixed reply is used")
             result.kind = "crisis"
-            result.text = self.safety.reply(message)
+            result.text = self.safety.reply(original or message)
             return
         # Remember this before the switch, so the 1926 line always stays
         wellbeing = concern and concern.kind == "WellbeingConcern"
@@ -120,7 +148,8 @@ class Chatbot:
             note("Search", f"nothing reached {config.MIN_SCORE}")
 
         # 6. Write the answer from these passages, or say "not found"
-        answer = write_answer(question, passages) if passages else None
+        answer = (write_answer(question, passages, short=bool(original))
+                  if passages else None)
         if answer and answer.found:
             note("Answer", "uses passage " + ", ".join(
                 str(number) for number, _ in answer.sources))
@@ -133,6 +162,19 @@ class Chatbot:
             result.kind, result.text = "not found", not_found_reply(concern)
         if wellbeing:
             result.text += f"\n\n{SUPPORT}"   # a safety net for missed signs
+
+    def _translate(self, result):
+        """Put the reply into the language of the student."""
+        result.english = result.text
+        result.text, kept = self.translator.from_english(result.english,
+                                                         result.language)
+        result.referrals = [
+            replace(service, contact=self.translator.fixed_text(
+                service.contact, result.language))
+            for service in result.referrals]
+        left = f", {kept} sentences kept in English" if kept else ""
+        result.trace.append(("Translation",
+                             f"into {NAMES[result.language]}{left}"))
 
     def _note_concern(self, note, match):
         note("Closest", ", ".join(f"{title} {score:.3f}"
