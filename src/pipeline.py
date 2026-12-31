@@ -100,6 +100,8 @@ class Chatbot:
             result.kind = "crisis"
             result.text = self.safety.reply(message)
             return
+        # Remember this before the switch, so the 1926 line always stays
+        wellbeing = concern and concern.kind == "WellbeingConcern"
         if not use_ontology:
             concern = None
             note("Ontology", "switched off")
@@ -127,7 +129,7 @@ class Chatbot:
         else:
             note("Answer", "not found")
             result.kind, result.text = "not found", not_found_reply(concern)
-        if concern and concern.kind == "WellbeingConcern":
+        if wellbeing:
             result.text += f"\n\n{SUPPORT}"   # a safety net for missed signs
 
     def _note_concern(self, note, match):
