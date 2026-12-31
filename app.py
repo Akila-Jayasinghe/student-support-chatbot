@@ -51,8 +51,15 @@ def show_source(number, passage):
                                    for link in links))
 
 
-def show_reply(message):
-    """Show the text, the people to contact and the sources."""
+def show_trace(result):
+    """Show every decision in the order in which it was made."""
+    rows = "\n".join(f"| {step} | {decision} |"
+                     for step, decision in result.trace)
+    st.markdown(f"| Step | Decision |\n|---|---|\n{rows}")
+
+
+def show_reply(message, with_trace):
+    """Show the text, the people to contact, the sources and the trace."""
     result = message["result"]
     if result.kind in ("crisis", "error"):
         with st.container(border=True):
@@ -74,17 +81,27 @@ def show_reply(message):
             for number, passage in result.sources:
                 show_source(number, passage)
 
-    st.caption(f"{result.seconds:.1f} s")
+    if with_trace:
+        with st.expander("How this reply was made", expanded=True):
+            show_trace(result)
+    switch = "on" if message["ontology"] else "off"
+    st.caption(f"{result.seconds:.1f} s · ontology {switch}")
 
 
 def sidebar():
-    """Draw the sidebar."""
+    """Draw the sidebar and return the two switches."""
     with st.sidebar:
         st.subheader("Need help now?")
         st.markdown("**1926**: National Mental Health Helpline, call or text  \n"
                     "**1333**: CCCline, call  \n"
                     "**119**: police emergency")
         st.caption("1926 and 1333 are free, confidential and open 24 hours.")
+
+        st.subheader("Settings")
+        ontology = st.toggle("Use the ontology", value=True,
+                             help="Turn it off to compare the search. "
+                                  "The crisis check always stays on.")
+        trace = st.toggle("Show how each reply was made")
 
         st.subheader("What the labels mean")
         for label, (colour, meaning) in LABELS.items():
@@ -95,6 +112,7 @@ def sidebar():
                    "and they disappear when you close the page.")
         if st.button("Clear the chat", width="stretch"):
             st.session_state.messages = []
+    return ontology, trace
 
 
 def example_buttons():
@@ -111,7 +129,7 @@ st.set_page_config(page_title="Student Support Chatbot", page_icon="💬")
 st.title("Student Support Chatbot")
 st.info(NOTICE)
 
-sidebar()
+use_ontology, with_trace = sidebar()
 messages = st.session_state.setdefault("messages", [])
 chatbot = load_chatbot()
 
@@ -124,7 +142,7 @@ for message in messages:
         if message["role"] == "user":
             st.text(message["text"])
         else:
-            show_reply(message)
+            show_reply(message, with_trace)
 
 if question:
     earlier = [message["text"] for message in messages
@@ -133,7 +151,9 @@ if question:
         st.text(question)
     with st.chat_message("assistant"):
         with st.spinner("Looking in the documents..."):
-            result = chatbot.ask(question, earlier[-1] if earlier else None)
+            result = chatbot.ask(question, earlier[-1] if earlier else None,
+                                 use_ontology)
     messages.append({"role": "user", "text": question})
-    messages.append({"role": "assistant", "result": result})
+    messages.append({"role": "assistant", "result": result,
+                     "ontology": use_ontology})
     st.rerun()
