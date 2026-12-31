@@ -74,12 +74,15 @@ def create_schema():
         class describedIn(ObjectProperty):
             domain, range = [ReferralService], [GuidanceDocument]
 
-        # These two stay empty here. The rules in step 7 fill them in.
+        # These three stay empty here. The rules fill them in.
         class requiresReferral(ObjectProperty):
             domain, range = [StudentConcern], [ReferralService]
 
         class handledBy(ObjectProperty):
             domain, range = [StudentConcern], [Agent]
+
+        class assignedTo(ObjectProperty):
+            domain, range = [Student], [Agent]
 
         # --- Properties: facts about one thing --------------------------
         class title(DataProperty, FunctionalProperty): range = [str]

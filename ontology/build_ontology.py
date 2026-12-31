@@ -8,6 +8,7 @@ import sys
 
 from owlready2 import AllDifferent, World, locstr
 
+from ontology.rules import add_rules
 from ontology.schema import IRI, create_schema
 from src import config
 
@@ -102,8 +103,8 @@ def build():
                      description="Fictional student for demonstration",
                      hasConcern=[onto.ExamStress])
 
+    add_rules(onto)
     onto.save(file=str(config.ONTOLOGY_FILE), format="rdfxml")
-
 
 def report():
     """Read the saved file again, to prove that everything was stored."""
@@ -129,8 +130,8 @@ def report():
           f"({len(concerns)} concerns, "
           f"{len(onto.GuidanceDocument.instances())} documents, "
           f"{len(onto.ReferralService.instances())} services)")
+    print(f"Rules:         {len(list(onto.rules()))}")
     print(f"Saved to {config.ONTOLOGY_FILE.relative_to(config.ROOT)}")
-
 
 if __name__ == "__main__":
     build()
