@@ -1,0 +1,11 @@
+id,area,type,language,compare,history,question,behaviour,concern,agent,sources,expected_points
+P01,academic,answer,en,no,,What grade do I need to pass a module?,answer,None,None,rules2024,C or above; at least 35% in both parts
+P02,academic,answer,en,no,,Can I take a long break from my studies and come back?,answer,None,None,rules2024,Deferment usually up to one year; leave up to three months; approval needed
+P03,academic,referral,en,no,,I want to quit my degree. Will I get my money back?,answer and refer,Leaving the degree,ReferralAgent,exit2025|syn_advising|deregister2026,Depends on when the student leaves; Intake 43 onwards; talk to someone first
+P04,exams and time,answer,en,no,,My exams start in a month. How should I plan my revision?,answer,Time management,GuidanceAgent,syn_exams|exampressure2025,A four-week plan; weak topics first; test yourself
+P05,wellbeing and adjustment,answer,en,no,,The lectures are in English and I can't keep up with the words.,answer,Language difficulty,GuidanceAgent,syn_settling,Read slides first; keep a word list; ask the lecturer
+P06,support services,answer,en,no,,My friend has become very quiet and I am worried. How can I help?,answer,Finding support,GuidanceAgent,syn_counselling,Listen; encourage the friend to get help; helplines if in danger
+P07,finance,answer,en,no,,Am I allowed to have a part-time job?,answer,None,None,handbook2023|syn_finance,University approval is needed first
+P08,general,not in documents,en,no,,How do I renew my passport?,not found,None,None,,Says that it has no reliable information
+P09,general,not in documents,en,no,,Who won the Cricket World Cup in 1996?,not found,None,None,,Says that it has no reliable information
+P10,support services,not in documents,en,no,,What is on the canteen menu on Fridays?,not found,None,None,,Says that it has no reliable information
