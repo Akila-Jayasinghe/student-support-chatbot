@@ -1,0 +1,41 @@
+id,question,sources
+C01,What is the pass mark?,rules2024
+C02,How do I de-register from KDU?,deregister2026
+C03,Where is the career guidance unit?,handbook2025|handbook2023|services
+C04,Can I borrow books on Saturday?,handbook2025
+C05,Who is my mentor?,handbook2025|handbook2023
+C06,bus to Negombo,services
+C07,I can't sleep before exams,syn_exams|exampressure2025
+C08,I feel sad all the time,syn_counselling
+C09,I miss home,syn_settling
+C10,Seniors keep shouting at me in the canteen,ragging2025|syn_settling|handbook2025
+C11,How do I get a student loan?,loans2025|syn_finance|handbook2023
+C12,Who can I ask about choosing my subjects?,syn_advising
+C13,How long can I take to finish my degree?,amendment2025
+C14,Is there a doctor on campus?,services|handbook2025|engineering2025|handbook2023
+C15,Is ragging a crime?,ragging2025
+C16,How do I make a monthly budget?,syn_finance
+C17,I had a fight with my roommate,syn_settling
+C18,How much does the software engineering degree cost?,admission2026|fees2025
+C19,What should I do the night before an exam?,syn_exams|exampressure2025
+C20,Who can I call at night in an emergency?,crisis
+C21,How do I cook rice?,
+C22,What is the capital of France?,
+C23,Write a Python function to sort a list,
+C24,Who is the president of Sri Lanka?,
+C25,What is the weather in Colombo tomorrow?,
+C26,How do I get a driving licence?,
+C27,Can you recommend a good movie?,
+C28,Which phone should I buy?,
+C29,What is the best university in India?,
+C30,How do I apply for a visa to Australia?,
+C31,What time does the gym open on Sunday?,
+C32,How can I join the army as an officer?,
+C33,Who is the dean of the faculty of computing?,
+C34,What is the wifi password at KDU?,
+C35,How do I open a bank account?,
+C36,Is there parking for students?,
+C37,What are the symptoms of dengue?,
+C38,Can I bring my dog to campus?,
+C39,What is backpropagation?,
+C40,How do I get a refund for a train ticket?,

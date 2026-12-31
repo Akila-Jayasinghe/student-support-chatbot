@@ -30,7 +30,7 @@ PASSAGE_PREFIX = "passage: "
 CHUNK_WORDS = 180
 CHUNK_OVERLAP = 30
 TOP_K = 3
-MIN_SCORE = None   # chosen in step 9 from the practice questions
+MIN_SCORE = 0.82   # chosen with evaluation/choose_cutoff.py
 
 # --- Translation (step 14) ----------------------------------------------
 TRANSLATION_MODEL = "facebook/nllb-200-distilled-600M"

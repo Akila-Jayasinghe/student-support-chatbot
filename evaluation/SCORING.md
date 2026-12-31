@@ -1,6 +1,6 @@
 # How the tests are scored
 
-The test questions and expected answers were written before the retrieval, ontology and model code. They are used only for testing. The cut-off score and the wording of the prompt are tuned on `practice_questions.csv`.
+The test questions and expected answers were written before the retrieval, ontology and model code. They are used only for testing. The cut-off score is tuned on `practice_questions.csv` and `cutoff_questions.csv`. The wording of the prompt is tuned on `practice_questions.csv`.
 
 If a question or an expected answer has to be corrected later, the change and its reason are recorded in the report.
 
