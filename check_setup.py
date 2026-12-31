@@ -11,7 +11,7 @@ from importlib.metadata import PackageNotFoundError, version
 from src import config
 
 PACKAGES = [
-    "streamlit", "ollama", "sentence-transformers", "transformers", "torch",
+    "starlette", "uvicorn", "ollama", "sentence-transformers", "transformers", "torch",
     "faiss-cpu", "numpy", "owlready2", "jdk4py", "pypdf", "pandas",
     "langdetect", "sentencepiece",
 ]
