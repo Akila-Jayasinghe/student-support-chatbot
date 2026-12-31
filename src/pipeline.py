@@ -14,6 +14,7 @@ from ontology.rules import RULES
 from src import config
 from src.answers import write_answer
 from src.concerns import ConcernMatcher
+from src.dialogue import CLARIFY, is_follow_up, is_unclear, not_found_reply, stand_alone  # noqa: F401
 from src.llm import ModelError
 from src.ontology_store import OntologyStore
 from src.retriever import Retriever
@@ -68,13 +69,28 @@ class Chatbot:
 
         # 1. Safety comes first, and no setting can switch it off
         check = self.safety.check(message)
-        note("Crisis check", f"{'YES' if check.crisis else 'no'} "
+        unclear = is_unclear(message)
+        # A message such as "I have a problem" says too little for the model
+        crisis = check.crisis and not (unclear
+                                       and check.reason == "language model")
+        note("Crisis check", f"{'YES' if crisis else 'no'} "
                              f"({check.reason}, {check.score:.3f})")
-        if check.crisis:
+        if crisis:
             result.kind = "crisis"
             result.text = self.safety.reply(message)
             return
+
+        # 2. Ask back if the message says nothing about the need
+        if unclear:
+            note("Unclear", "no word says what the student needs")
+            result.kind, result.text = "unclear", CLARIFY
+            return
+
+        # 3. Complete a follow-up with the message before it
         question = message
+        if earlier and is_follow_up(message):
+            question = stand_alone(message, earlier)
+            note("Follow-up", question)
 
         # 4. Find the concern. The severity and agent come from the ontology
         match = self.matcher.match(question)
@@ -110,8 +126,7 @@ class Chatbot:
                 result.referrals = concern.services
         else:
             note("Answer", "not found")
-            result.kind = "not found"
-            result.text = "I could not find this in my documents."
+            result.kind, result.text = "not found", not_found_reply(concern)
         if concern and concern.kind == "WellbeingConcern":
             result.text += f"\n\n{SUPPORT}"   # a safety net for missed signs
 
