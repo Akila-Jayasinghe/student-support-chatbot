@@ -1,0 +1,13 @@
+[server]
+address = "localhost"          # only this computer can open the page
+fileWatcherType = "poll"
+
+[client]
+toolbarMode = "minimal"        # hide the developer buttons
+
+[browser]
+gatherUsageStats = false       # send no usage data to Streamlit
+
+[theme]
+base = "light"
+primaryColor = "#1f5f8b"
