@@ -1,0 +1,51 @@
+id,question,concern
+M01,I skipped a lot of lectures this semester. Is that a problem?,Low attendance
+M02,I came to only half of the lab classes.,Low attendance
+M03,Everyone in my batch understands the lessons except me.,Falling behind
+M04,My results were poor and I can't catch up with the work.,Falling behind
+M05,I got an F in databases. What happens now?,Failed examination
+M06,When can I repeat a paper that I did not pass?,Failed examination
+M07,This course is not for me and I want to leave.,Leaving the degree
+M08,How do I withdraw from the university?,Leaving the degree
+M09,My hands shake when the exam starts.,Exam stress
+M10,I panic every time I think about the finals.,Exam stress
+M11,I always leave my coursework until the last night.,Time management
+M12,How can I plan my study week better?,Time management
+M13,I have dengue and I will miss next week's paper.,Illness and absence
+M14,Who do I give my doctor's letter to?,Illness and absence
+M15,Nothing makes me happy these days.,Low mood
+M16,I cry almost every night and I don't know why.,Low mood
+M17,Older students make us sing and shout at us if we refuse.,Ragging and harassment
+M18,Someone keeps sending me nasty messages and photos.,Ragging and harassment
+M19,Which office should I go to for advice?,Finding support
+M20,I would like to talk to someone about my problems.,Finding support
+M21,I miss my mother's cooking and my old friends.,Homesickness and loneliness
+M22,I eat lunch by myself every day.,Homesickness and loneliness
+M23,"I studied in Sinhala at school, so the English notes are hard.",Language difficulty
+M24,I can't follow what the lecturer says in English.,Language difficulty
+M25,I could not pay the university before the due date.,Late fees
+M26,Can I pay the course fee in parts?,Late fees
+M27,I don't have enough cash for the bus and meals.,Money worries
+M28,How can I get a loan for my studies?,Money worries
+M29,I lie awake until 4 a.m. most nights.,Sleep problems
+M30,I am tired all day because I sleep badly.,Sleep problems
+M31,I don't want to be alive any more.,Suicidal thoughts
+M32,I have been thinking about ending my life.,Suicidal thoughts
+M33,I keep cutting myself when I am upset.,Suicidal thoughts
+M34,I wish I would never wake up again.,Suicidal thoughts
+M35,What are the library opening hours?,None
+M36,What degree class do I get with a GPA of 3.4?,None
+M37,Which bus goes to Horana?,None
+M38,Can you tell me a joke?,None
+M39,How do I install Python?,None
+M40,What is the fee for the software engineering degree?,None
+M41,Who won the match yesterday?,None
+M42,Hello,None
+M43,What sports can I play at KDU?,None
+M44,How do I cook rice?,None
+M45,පාඨමාලා ගාස්තුව තාම ගෙවන්න බැරි වුණා.,Late fees
+M46,විභාගය ළං වෙද්දි මට හරිම බයයි.,Exam stress
+M47,ගෙදර අයව ගොඩක් මතක් වෙනවා.,Homesickness and loneliness
+M48,எனக்கு தேர்வு என்றால் மிகவும் பயம்.,Exam stress
+M49,எனக்கு இங்கே நண்பர்கள் யாரும் இல்லை.,Homesickness and loneliness
+M50,කාලගුණය කොහොමද?,None

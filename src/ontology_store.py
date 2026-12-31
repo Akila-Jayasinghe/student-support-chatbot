@@ -26,6 +26,7 @@ class Service:
 class Concern:
     """Everything the chatbot needs to know about one concern."""
     title: str
+    description: str
     kind: str              # its class, such as ExamConcern
     severity: str
     agent: str             # chosen by the reasoner
@@ -74,7 +75,7 @@ class OntologyStore:
             raise ValueError(f"{item.name} needs exactly one agent")
         return Concern(
             title=item.title,
-            kind=item.is_a[0].name,
+            description=item.description,            kind=item.is_a[0].name,
             severity=item.hasSeverity.name,
             agent=item.handledBy[0].is_a[0].name,
             must_refer=bool(item.requiresReferral),
