@@ -70,9 +70,10 @@ def write_answer(question, passages):
     form = FORM.search(reply.text)
     if form:
         used, text = form.group(1), form.group(2).strip()
-    else:   # the model forgot the form, so use the numbers in its text
-        text = reply.text
-        used = " ".join(re.findall(r"\[[\d, ]+\]", text))
+    else:   # the model forgot the form
+        used, text = "", reply.text
+    # Add the numbers in the text, in case the list does not have them all
+    used += " ".join(re.findall(r"\[[\d, ]+\]", text))
 
     # Ignore passage numbers that do not exist
     numbers = sorted({int(number) for number in re.findall(r"\d+", used)

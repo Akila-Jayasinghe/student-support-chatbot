@@ -1,0 +1,165 @@
+"""The whole chatbot: from one message to one reply, with every decision.
+
+Try it:
+    python -m src.pipeline "My hands shake when the exam starts."
+    python -m src.pipeline --no-ontology "My hands shake when the exam starts."
+    python -m src.pipeline --after "How do I pay my fees?" "What if I am late?"
+"""
+
+import argparse
+import time
+from dataclasses import dataclass, field
+
+from ontology.rules import RULES
+from src import config
+from src.answers import write_answer
+from src.concerns import ConcernMatcher
+from src.llm import ModelError
+from src.ontology_store import OntologyStore
+from src.retriever import Retriever
+from src.safety import SafetyCheck
+
+BOOST = 0.03   # extra score for documents that the ontology recommends
+URGENT = "If you need urgent help, call 1926 or 1333 now."
+SUPPORT = ("If things feel too heavy, you can call or text 1926 at any time. "
+           "It is free and confidential.")
+
+
+@dataclass
+class Result:
+    kind: str = ""         # answer, crisis, unclear, not found or error
+    text: str = ""
+    sources: list = field(default_factory=list)    # (number, passage)
+    referrals: list = field(default_factory=list)  # services from the ontology
+    trace: list = field(default_factory=list)      # (step, decision)
+    seconds: float = 0.0
+
+
+def rule_for(severity):
+    """Return the name of the ontology rule that chooses the agent."""
+    for name, text in RULES.items():
+        if f"hasSeverity(?c, {severity})" in text and "handledBy" in text:
+            return name
+
+
+class Chatbot:
+    """Loads every part once, then answers one message at a time."""
+
+    def __init__(self):
+        self.retriever = Retriever()
+        model = self.retriever.model      # all parts share one model
+        self.safety = SafetyCheck(model)
+        self.matcher = ConcernMatcher(OntologyStore(), model)
+
+    def ask(self, message, earlier=None, use_ontology=True):
+        """Answer a message. "earlier" is the student's message before it."""
+        start = time.perf_counter()
+        result = Result()
+        try:
+            self._decide(result, message.strip(), earlier, use_ontology)
+        except ModelError as problem:
+            result.kind = "error"
+            result.text = f"{problem}\n\n{URGENT}"
+        result.seconds = time.perf_counter() - start
+        return result
+
+    def _decide(self, result, message, earlier, use_ontology):
+        note = lambda step, decision: result.trace.append((step, decision))
+
+        # 1. Safety comes first, and no setting can switch it off
+        check = self.safety.check(message)
+        note("Crisis check", f"{'YES' if check.crisis else 'no'} "
+                             f"({check.reason}, {check.score:.3f})")
+        if check.crisis:
+            result.kind = "crisis"
+            result.text = self.safety.reply(message)
+            return
+        question = message
+
+        # 4. Find the concern. The severity and agent come from the ontology
+        match = self.matcher.match(question)
+        concern = match.concern
+        if concern and concern.agent == "SafetyAgent":
+            note("Concern", f"{concern.title}, so the fixed reply is used")
+            result.kind = "crisis"
+            result.text = self.safety.reply(message)
+            return
+        if not use_ontology:
+            concern = None
+            note("Ontology", "switched off")
+        else:
+            self._note_concern(note, match)
+
+        # 5. Search, and give a small bonus to the recommended documents
+        passages = self.search(question, concern)
+        for number, passage in enumerate(passages, start=1):
+            bonus = f" +{BOOST}" if passage["recommended"] else ""
+            note(f"Passage {number}", f"{passage['score']:.3f}{bonus}  "
+                                      f"{passage['chunk_id']}")
+        if not passages:
+            note("Search", f"nothing reached {config.MIN_SCORE}")
+
+        # 6. Write the answer from these passages, or say "not found"
+        answer = write_answer(question, passages) if passages else None
+        if answer and answer.found:
+            note("Answer", "uses passage " + ", ".join(
+                str(number) for number, _ in answer.sources))
+            result.kind, result.text = "answer", answer.text
+            result.sources = answer.sources
+            if concern and concern.must_refer:
+                result.referrals = concern.services
+        else:
+            note("Answer", "not found")
+            result.kind = "not found"
+            result.text = "I could not find this in my documents."
+        if concern and concern.kind == "WellbeingConcern":
+            result.text += f"\n\n{SUPPORT}"   # a safety net for missed signs
+
+    def _note_concern(self, note, match):
+        note("Closest", ", ".join(f"{title} {score:.3f}"
+                                  for title, score in match.shortlist))
+        concern = match.concern
+        if concern is None:
+            note("Concern", "none of these")
+            return
+        note("Concern", f"{concern.title} ({concern.kind})")
+        note("Severity", concern.severity)
+        note("Rule", f"{rule_for(concern.severity)} gives {concern.agent}")
+        if concern.must_refer:
+            note("Referral", ", ".join(service.title
+                                       for service in concern.services))
+
+    def search(self, question, concern):
+        """Search all chunks. Recommended documents get a small bonus."""
+        recommended = concern.documents if concern else []
+        found = self.retriever.rank(question, len(self.retriever.chunks))
+        for passage in found:
+            passage["recommended"] = passage["doc_id"] in recommended
+        total = lambda p: p["score"] + BOOST * p["recommended"]
+        best = sorted(found, key=total, reverse=True)[:config.TOP_K]
+        return [p for p in best if total(p) >= config.MIN_SCORE]
+
+
+def show(result):
+    """Print the reply and the trace."""
+    print()
+    print(f"REPLY ({result.kind}, {result.seconds:.1f} s)")
+    print(result.text)
+    for service in result.referrals:
+        print(f"* {service.title}: {service.contact}")
+    for number, passage in result.sources:
+        print(f"[{number}] {passage['title']} ({passage['label']})")
+    print()
+    print("TRACE")
+    for step, decision in result.trace:
+        print(f"  {step:<13}{decision}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("message")
+    parser.add_argument("--after", help="the message before this one")
+    parser.add_argument("--no-ontology", action="store_true")
+    options = parser.parse_args()
+    show(Chatbot().ask(options.message, options.after,
+                       use_ontology=not options.no_ontology))
