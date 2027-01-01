@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Score the test replies</title>
+<style>
+@font-face { font-family: Nunito; src: url(nunito.woff2) format("woff2"); font-weight: 200 1000; }
+:root { --page: #f1f3fb; --card: #fff; --ink: #1c1f4a; --quiet: #555a80; --line: #d9ddef; --blue: #2a46c9; --yellow: #ffd45c; --green: #a9e5b4; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 500 16px/1.55 Nunito, "Segoe UI", "Nirmala UI", sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 1.25rem; } h2 { font-size: 1.05rem; margin-bottom: .5rem; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .7rem 1.2rem; background: var(--card); border-bottom: 1px solid var(--line); }
+header h1 { flex: 1; }
+progress { width: 9rem; height: .7rem; accent-color: var(--blue); }
+.list { display: flex; flex-wrap: wrap; gap: .35rem; max-width: 1320px; margin: 0 auto; padding: 1rem 1.2rem 0; }
+.list button { min-width: 2.9rem; padding: .2rem .45rem; border: 2px solid transparent; border-radius: .6rem; background: var(--card); font-size: .85rem; font-weight: 700; }
+.list .done { background: var(--green); color: #1c1f4a; }
+.list [aria-current] { border-color: var(--blue); }
+main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; max-width: 1320px; margin: 0 auto; padding: 1rem 1.2rem 2rem; align-items: start; }
+.column { display: grid; gap: 1rem; }
+section { padding: 1rem 1.2rem; border-radius: 1rem; background: var(--card); }
+.question { background: var(--blue); color: #fff; font-size: 1.1rem; font-weight: 700; }
+.question small { display: block; font-weight: 500; }
+.reply { white-space: pre-wrap; }
+.note { color: var(--quiet); font-size: .9rem; }
+.tag { display: inline-block; padding: .1rem .6rem; border-radius: 1rem; background: var(--yellow); color: #1c1f4a; font-size: .85rem; font-weight: 800; }
+label { display: flex; gap: .6rem; align-items: start; padding: .3rem 0; cursor: pointer; }
+input { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; flex: none; accent-color: var(--blue); }
+fieldset { margin: 0 0 .8rem; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 800; }
+details { border-top: 1px solid var(--line); padding: .5rem 0; }
+summary { cursor: pointer; font-weight: 700; }
+.passage p { white-space: pre-wrap; margin-top: .4rem; font-size: .95rem; }
+textarea { width: 100%; min-height: 3.6rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--page); }
+.save { width: 100%; padding: .75rem; border: 0; border-radius: .9rem; background: var(--blue); color: #fff; font-weight: 800; }
+#message { min-height: 1.5rem; margin-top: .4rem; font-weight: 700; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Loading...</h1>
+  <span id="count"></span><progress id="bar" value="0" max="1" aria-label="Scored replies"></progress>
+</header>
+<nav class="list" id="list" aria-label="Replies"></nav>
+<main>
+  <div class="column">
+    <section class="question"><small id="history"></small><span id="question"></span></section>
+    <section>
+      <h2>Reply <span class="tag" id="kind"></span></h2>
+      <div class="reply" id="reply"></div>
+      <details id="english-box"><summary>The reply before translation</summary><div class="reply" id="english"></div></details>
+      <div id="referrals"></div>
+    </section>
+    <section>
+      <h2>The passages that the search found</h2>
+      <p class="note" id="passage-note"></p>
+      <div id="passages"></div>
+    </section>
+  </div>
+  <div class="column">
+    <section>
+      <h2>What a good reply contains</h2>
+      <p class="note">These ticks are only for you. They are not saved.</p>
+      <div id="points"></div>
+    </section>
+    <section>
+      <form id="form">
+        <fieldset id="behaviour"><legend>Correct behaviour</legend><p class="note" id="expected"></p></fieldset>
+        <fieldset id="correctness"><legend>Correctness</legend></fieldset>
+        <fieldset id="faithfulness"><legend>Faithfulness</legend></fieldset>
+        <p id="no-claims" class="note">Faithfulness is not scored here, because this is a fixed reply or needs no document.</p>
+        <label for="comment"><b>Comment</b> (why, if a score is not full)</label>
+        <textarea id="comment"></textarea>
+        <button class="save" type="submit">Save and go to the next reply</button>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+const CHOICES = {
+  behaviour: [[1, "1: It did what was expected"], [0, "0: It did something else"]],
+  correctness: [[2, "2: Every point is there, and nothing is wrong"],
+                [1, "1: Some points are missing"],
+                [0, "0: The main point is missing or wrong"]],
+  faithfulness: [[2, "2: Every claim is in the passages"],
+                 [1, "1: One small claim is not in the passages"],
+                 [0, "0: An important claim is invented"]],
+};
+const get = id => document.getElementById(id);
+let rows = [], place = 0;
+
+function add(parent, tag, text, options = {}) {
+  const item = Object.assign(document.createElement(tag), options);
+  if (text) item.textContent = text;
+  parent.append(item);
+  return item;
+}
+
+function choice(parent, type, name, value, text, checked) {
+  const label = add(parent, "label");
+  add(label, "input", "", { type, name, value, checked });
+  add(label, "span", text);
+}
+
+function showList() {
+  const done = rows.filter(row => row.score).length;
+  get("list").replaceChildren();
+  rows.forEach((row, number) => {
+    const button = add(get("list"), "button", row.id + row.version,
+      { type: "button", className: row.score ? "done" : "" });
+    if (number === place) button.setAttribute("aria-current", "true");
+    button.onclick = () => show(number);
+  });
+  get("count").textContent = `${done} of ${rows.length} scored`;
+  get("bar").max = rows.length;
+  get("bar").value = done;
+}
+
+function show(number) {
+  place = number;
+  const row = rows[number], score = row.score;
+  showList();
+  get("title").textContent = `${row.id}${row.version && `, reply ${row.version} of this pair`} (${row.area})`;
+  get("history").textContent = row.history && `Message before it: ${row.history}`;
+  get("question").textContent = row.question;
+  get("kind").textContent = row.behaviour;
+  get("reply").textContent = row.reply;
+  get("english-box").hidden = !row.english;
+  get("english").textContent = row.english;
+  get("referrals").replaceChildren();
+  if (row.referrals.length) add(get("referrals"), "h3", "People to contact");
+  row.referrals.forEach(text => add(get("referrals"), "p", text));
+
+  get("points").replaceChildren();
+  row.expected.points.forEach(point => choice(get("points"), "checkbox", "point", "", point, false));
+
+  get("passage-note").textContent = !row.passages.length
+    ? "No passage was used for this reply."
+    : row.needs_document
+      ? "Open each passage. Tick it if it helps to answer the question and supports at least one expected point."
+      : "Passages are not scored for this question.";
+  get("passages").replaceChildren();
+  const ticked = score ? score.relevant_passages.split("|") : [];
+  for (const passage of row.passages) {
+    const box = add(get("passages"), "details", "", { className: "passage" });
+    add(box, "summary", `[${passage.number}] ${passage.title}: ${passage.heading}`);
+    add(box, "p", passage.text);
+    if (row.needs_document)
+      choice(get("passages"), "checkbox", "relevant", passage.number,
+        `Passage ${passage.number} is relevant`, ticked.includes(String(passage.number)));
+  }
+
+  get("expected").textContent = `Expected: ${row.expected.behaviour}. The chatbot gave: ${row.behaviour}. The program chose this score, and you can change it.`;
+  get("faithfulness").hidden = !row.has_claims;
+  get("no-claims").hidden = row.has_claims;
+  for (const [name, options] of Object.entries(CHOICES)) {
+    get(name).querySelectorAll("label").forEach(label => label.remove());
+    // A fixed reply where an answer was expected gets 0 (see SCORING.md)
+    const start = { behaviour: String(row.suggested),
+      correctness: row.needs_document && !row.has_claims ? "0" : "", faithfulness: "" };
+    const old = score ? score[name] : start[name];
+    for (const [value, text] of options)
+      choice(get(name), "radio", name, value, text, old === String(value));
+  }
+  get("comment").value = score ? score.comment : "";
+  get("message").textContent = "";
+  scrollTo(0, 0);
+}
+
+get("form").onsubmit = async event => {
+  event.preventDefault();
+  const row = rows[place];
+  const picked = name => {
+    const input = document.querySelector(`input[name=${name}]:checked`);
+    return input && Number(input.value);
+  };
+  const data = {
+    index: place, behaviour: picked("behaviour"), correctness: picked("correctness"),
+    faithfulness: row.has_claims ? picked("faithfulness") : null,
+    relevant: [...document.querySelectorAll("input[name=relevant]:checked")].map(input => input.value),
+    comment: get("comment").value,
+  };
+  if (data.correctness === null || (row.has_claims && data.faithfulness === null)) {
+    get("message").textContent = "Please choose every score first.";
+    return;
+  }
+  try {
+    const reply = await fetch("/api/score", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const answer = await reply.json();
+    if (!reply.ok) throw new Error(answer.error);
+  } catch (problem) {
+    get("message").textContent = `Not saved. ${problem.message}`;
+    return;
+  }
+  row.score = { behaviour: String(data.behaviour), correctness: String(data.correctness),
+    faithfulness: String(data.faithfulness), comment: data.comment,
+    relevant_passages: data.relevant.join("|") };
+  const next = rows.findIndex((other, number) => number > place && !other.score);
+  const first = rows.findIndex(other => !other.score);
+  if (first === -1) {
+    showList();
+    get("message").textContent = "All replies are scored. You can close this page.";
+  } else show(next === -1 ? first : next);
+};
+
+fetch("/api/rows").then(reply => reply.json()).then(data => {
+  rows = data.rows;
+  show(Math.max(0, rows.findIndex(row => !row.score)));
+});
+</script>
+</body>
+</html>
