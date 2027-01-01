@@ -14,7 +14,7 @@ did, so that nobody has to guess.
 
 | Part | Me | Claude |
 |---|---|---|
-| Plan | Propose core idea and decided the scope & plan | Wrote the project plan and step by step guide into a .md file |
+| Plan | Decided the scope and drafted the plan and reviewed suggested changes by Claude | Wrote the project plan and step by step guide into a .md file |
 | KDU and public documents | Downloaded the original PDFs and ran the document checks | Helped to find them and drafted the summaries |
 | Synthetic documents | Reviewed them | Wrote the five sample guides |
 | Ontology | Added the sleep problems concern, reviewed and ran it | Drafted the classes, concerns, synonyms and rules |
