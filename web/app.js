@@ -41,6 +41,9 @@ const STEPS = [
   ["Translating the answer", /^Translation/],   // only for Sinhala and Tamil
 ];
 
+// Voices that suit the character. Browsers do not say which voices these are
+const WOMEN = /Zira|Hazel|Susan|Heera|Catherine|Linda|Aria|Jenny|Samantha|Karen/;
+
 const URGENT = "If you need urgent help, call 1926 or 1333 now.";
 
 // The words around a reply, in the language of the student
@@ -233,8 +236,9 @@ function readAloud(text, button) {
   if (speaking && button.textContent === "Stop") return silent();
   const speech = new SpeechSynthesisUtterance(text);
   // Only voices of this computer, so that no text leaves it
-  speech.voice = speechSynthesis.getVoices().find(voice =>
-    voice.localService && voice.lang.startsWith("en")) || null;
+  const voices = speechSynthesis.getVoices().filter(voice =>
+    voice.localService && voice.lang.startsWith("en"));
+  speech.voice = voices.find(voice => WOMEN.test(voice.name)) || voices[0] || null;
   if (!speech.voice) return button.replaceChildren(icon("volume-2"), "No voice on this device");
   speech.lang = speech.voice.lang;
   speech.rate = 0.95;
