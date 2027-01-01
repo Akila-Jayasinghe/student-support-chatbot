@@ -2,6 +2,7 @@
 
 Start it from the project folder:  python app.py
 The page itself is in the "web" folder: index.html, style.css and app.js.
+The name of the chatbot comes from src/config.py.
 """
 
 import json
@@ -14,7 +15,8 @@ import uvicorn
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from starlette.responses import JSONResponse, StreamingResponse
+from starlette.responses import (HTMLResponse, JSONResponse,
+                                 StreamingResponse)
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -89,6 +91,12 @@ def lines(events):
         yield json.dumps(event, ensure_ascii=False) + "\n"
 
 
+def start_page(request):
+    """Send the page with the name of the chatbot in it."""
+    page = (config.ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    return HTMLResponse(page.replace("{{name}}", config.NAME["en"]))
+
+
 async def ask(request):
     """Receive one message, and stream the steps and then the reply."""
     if "application/json" not in request.headers.get("content-type", ""):
@@ -110,6 +118,8 @@ async def ask(request):
 
 app = Starlette(
     routes=[
+        Route("/", start_page),
+        Route("/index.html", start_page),
         Route("/api/ask", ask, methods=["POST"]),
         Mount("/", StaticFiles(directory=config.ROOT / "web", html=True)),
     ],

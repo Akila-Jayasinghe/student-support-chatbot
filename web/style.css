@@ -92,6 +92,7 @@ strong, b { font-weight: 800; }
   margin-right: auto; padding: .2rem .5rem .2rem 0; border-radius: 1rem;
   font-size: 1.15rem; font-weight: 800; text-align: left; line-height: 1.15;
 }
+.brand small { display: block; font-size: .8rem; font-weight: 700; }
 .brand img { width: 2.6rem; height: 2.6rem; flex: none; }
 .round, .urgent {
   display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .5rem;
@@ -133,6 +134,11 @@ strong, b { font-weight: 800; }
 @media (min-width: 60.01rem) { .hero-text { max-width: min(37rem, 43vw); } }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; }
 .hero p { max-width: 31rem; margin: .8rem 0 1.4rem; font-size: 1.15rem; font-weight: 700; line-height: 1.45; }
+
+/* The chatbot says hello */
+.hello { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
+.hello img { width: 6rem; height: 6rem; flex: none; }
+.hero .hello p { margin: 0; padding: .6rem 1.3rem; border-radius: 1.5rem 1.5rem 1.5rem .4rem; background: var(--card); font-size: 1.25rem; font-weight: 800; }
 
 .ask {
   display: flex; align-items: flex-end; gap: .5rem;
@@ -314,6 +320,14 @@ dialog h3 { margin: 1.4rem 0 .3rem; font-size: 1.05rem; font-weight: 800; }
   [data-size="huge"] [data-view="chat"] .top { gap: .3rem; padding-inline: .6rem; }
   [data-size="huge"] [data-view="chat"] .brand { display: none; }
   [data-size="huge"] #new-chat { margin-left: auto; }
+}
+
+/* A low laptop screen: a smaller hello, so that the topics stay in view */
+@media (min-width: 60.01rem) and (max-height: 48rem) {
+  .hero { padding-top: 4.5rem; padding-bottom: 2rem; }
+  .hello { margin-bottom: .5rem; }
+  .hello img { width: 4.2rem; height: 4.2rem; }
+  .hero h1 { font-size: 2.6rem; }
 }
 
 /* A phone on its side: the question box scrolls away, to leave room */

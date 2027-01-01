@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
-<title>Student Support Chatbot</title>
+<title>{{name}}, student support chatbot</title>
 <link rel="icon" href="face.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
-<body data-view="home">
+<body data-view="home" data-name="{{name}}">
 
 <a class="skip" href="#home-question">Go to the question box</a>
 
 <header class="top">
-  <button class="brand" id="go-home" type="button" aria-label="Student Support, start page">
+  <button class="brand" id="go-home" type="button" aria-label="{{name}}, student support, start page">
     <img src="face.svg" alt="" width="40" height="40">
-    <span>Student Support</span>
+    <span>{{name}}<small>Student support</small></span>
   </button>
   <button class="round chat-only" id="new-chat" type="button" aria-label="Start a new chat" title="Start a new chat">
     <svg><use href="icons.svg#plus"></use></svg><span>New chat</span>
@@ -96,8 +96,12 @@
       </g>
     </svg>
     <div class="hero-text">
+      <div class="hello">
+        <img src="face.svg" alt="" width="96" height="96">
+        <p>Hi, I'm {{name}}.</p>
+      </div>
       <h1>What is on your mind?</h1>
-      <p>Ask about studies, exams, money or how you feel. You get a clear answer, and you can check where it comes from.</p>
+      <p>I am a computer program for students. Ask me about studies, exams, money or how you feel, and check where each answer comes from.</p>
       <form class="ask">
         <label class="hidden" for="home-question">Your question</label>
         <textarea id="home-question" rows="1" maxlength="500" placeholder="Ask a question" enterkeyhint="send"></textarea>

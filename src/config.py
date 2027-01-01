@@ -2,6 +2,9 @@
 
 from pathlib import Path
 
+# --- The name of the chatbot, in the letters of each language -----------
+NAME = {"en": "Riya", "si": "රියා", "ta": "ரியா"}
+
 # --- Folders and files -------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
 

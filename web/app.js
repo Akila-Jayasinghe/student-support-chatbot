@@ -96,7 +96,8 @@ function languageOf(text) {
   return sinhala >= tamil ? "si" : "ta";
 }
 
-const face = () => make("img", { src: "face.svg", alt: "Chatbot" });
+const NAME = document.body.dataset.name;   // from src/config.py
+const face = () => make("img", { src: "face.svg", alt: NAME });
 
 // ---------- Topics with example questions ----------
 
