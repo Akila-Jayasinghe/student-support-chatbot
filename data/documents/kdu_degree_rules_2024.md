@@ -52,7 +52,7 @@ A student who has not paid a course fee instalment when it is due cannot enter t
 
 ## Help for a student with a low GPA (clauses 7.2.1 to 7.2.3)
 
-A student whose semester GPA falls below 2.0 is sent for academic counselling. The student can usually continue with the same batch and complete the weak course units at later examinations. A student who does not reach the yearly GPA set by the degree programme cannot move to the next academic year.
+One low semester GPA does not mean that a student has to leave. A student whose semester GPA falls below 2.0 is sent for academic counselling, and can usually continue with the same batch and complete the weak course units at later examinations. The yearly GPA is a different rule: a student who does not reach the yearly GPA set by the degree programme cannot move to the next academic year.
 
 ## Seeing marked answer scripts (clause 4.6.1)
 
