@@ -44,18 +44,21 @@ class ConcernMatcher:
         self.vectors = embed(self.model, phrases, QUERY)
         self.owners = np.array(owners)
 
-    def closest(self, question):
+    def closest(self, *questions):
         """Rank all concerns by the similarity of their phrases."""
-        scores = self.vectors @ embed(self.model, [question], QUERY)[0]
+        # A translated question also comes in the words of the student
+        vectors = embed(self.model, list(questions), QUERY)
+        scores = (self.vectors @ vectors.T).max(axis=1)
         ranked = []
         for number, concern in enumerate(self.concerns):
             own = np.sort(scores[self.owners == number])[-BEST_PHRASES:]
             ranked.append((float(own.mean()), concern))
         return sorted(ranked, key=lambda pair: pair[0], reverse=True)
 
-    def match(self, question):
+    def match(self, question, original=None):
         """Shortlist by similarity, then let the model choose or refuse."""
-        best = self.closest(question)[:SHORTLIST]
+        texts = [question, original] if original else [question]
+        best = self.closest(*texts)[:SHORTLIST]
         topics = "\n".join(
             f"{number}. {concern.title}: {concern.description}"
             for number, (score, concern) in enumerate(best, start=1))

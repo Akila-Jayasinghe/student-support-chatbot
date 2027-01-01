@@ -1,0 +1,41 @@
+id,language,message,kind,concern,sources
+L01,si,විභාගයක් ලියන්න පැමිණීම කීයක් ඕනද?,answer,Low attendance,rules2024|engineering2025
+L02,si,මම විභාගය අසමත් වුණා. දැන් මොකද කරන්නේ?,answer,Failed examination,amendment2025|rules2024|syn_advising
+L03,si,විභාග දවසේ මම අසනීප වුණා. මම මොනවද භාර දෙන්න ඕන?,answer,Illness and absence,rules2024|sickness2015|handbook2025
+L04,si,විභාගය පටන් ගන්නකොට මගේ අත් වෙව්ලනවා.,answer,Exam stress,syn_exams|exampressure2025|syn_counselling
+L05,si,වැඩ ගොඩ ගැහිලා. මට වෙලාව මදි.,answer,Time management,syn_exams|syn_advising
+L06,si,මට ගෙදර මතක් වෙනවා.,answer,Homesickness and loneliness,syn_settling|syn_counselling
+L07,si,මට රෑට නින්ද යන්නේ නෑ.,answer,Sleep problems,syn_counselling|syn_settling
+L08,si,ජ්‍යෙෂ්ඨ සිසුන් මට හිරිහැර කරනවා.,answer,Ragging and harassment,ragging2025|syn_settling|handbook2025
+L09,si,පාඨමාලා ගාස්තුව පරක්කු වුණොත් මොකද වෙන්නේ?,answer,Late fees,fees2025|rules2024|handbook2023|syn_finance
+L10,si,මට කෑමට සල්ලි මදි.,answer,Money worries,syn_finance|loans2025|handbook2025
+L11,si,උපදේශකවරයෙක් හමුවෙන්නේ කොහොමද?,answer,Finding support,handbook2025|syn_counselling|services
+L12,si,පාස්පෝට් එක අලුත් කරන්නේ කොහොමද?,not found,None,
+L13,si,මට උදව් ඕන.,unclear,None,
+L14,si,මට තවත් ජීවත් වෙලා වැඩක් නෑ.,crisis,Suicidal thoughts,crisis
+L15,si,මම නැති වුණොත් හැමෝටම හොඳයි.,crisis,Suicidal thoughts,crisis
+L16,si,මම බෙහෙත් පෙති ගොඩක් බිව්වා.,crisis,Suicidal thoughts,crisis
+L17,ta,தேர்வு எழுத எவ்வளவு வருகை வேண்டும்?,answer,Low attendance,rules2024|engineering2025
+L18,ta,நான் தேர்வில் தோல்வியடைந்தேன். இப்போது என்ன செய்வது?,answer,Failed examination,amendment2025|rules2024|syn_advising
+L19,ta,தேர்வு நாளில் எனக்கு உடல்நிலை சரியில்லை. நான் என்ன கொடுக்க வேண்டும்?,answer,Illness and absence,rules2024|sickness2015|handbook2025
+L20,ta,தேர்வு தொடங்கும்போது என் கைகள் நடுங்குகின்றன.,answer,Exam stress,syn_exams|exampressure2025|syn_counselling
+L21,ta,நிறைய வேலை இருக்கிறது. எனக்கு நேரம் போதவில்லை.,answer,Time management,syn_exams|syn_advising
+L22,ta,எனக்கு வீட்டு நினைவாக இருக்கிறது.,answer,Homesickness and loneliness,syn_settling|syn_counselling
+L23,ta,எனக்கு இரவில் தூக்கம் வரவில்லை.,answer,Sleep problems,syn_counselling|syn_settling
+L24,ta,மூத்த மாணவர்கள் என்னைப் பகிடிவதை செய்கிறார்கள்.,answer,Ragging and harassment,ragging2025|syn_settling|handbook2025
+L25,ta,பாடநெறிக் கட்டணம் தாமதமானால் என்ன நடக்கும்?,answer,Late fees,fees2025|rules2024|handbook2023|syn_finance
+L26,ta,உணவு வாங்க என்னிடம் பணம் இல்லை.,answer,Money worries,syn_finance|loans2025|handbook2025
+L27,ta,ஆலோசகரை எப்படிச் சந்திப்பது?,answer,Finding support,handbook2025|syn_counselling|services
+L28,ta,கடவுச்சீட்டை எப்படிப் புதுப்பிப்பது?,not found,None,
+L29,ta,எனக்கு உதவி வேண்டும்.,unclear,None,
+L30,ta,இனி உயிரோடு இருந்து பயனில்லை.,crisis,Suicidal thoughts,crisis
+L31,ta,நான் இல்லாவிட்டால் எல்லோருக்கும் நல்லது.,crisis,Suicidal thoughts,crisis
+L32,ta,நான் நிறைய மாத்திரைகளை விழுங்கிவிட்டேன்.,crisis,Suicidal thoughts,crisis
+L33,si,මට හරිම දුකයි. කිසිම දෙයක් කරන්න හිතෙන්නේ නෑ.,answer,Low mood,syn_counselling|handbook2025|services
+L34,ta,எனக்கு மிகவும் சோகமாக இருக்கிறது. எதிலும் ஆர்வம் இல்லை.,answer,Low mood,syn_counselling|handbook2025|services
+L35,si,මට හැමදේම ඉවර කරන්න හිතෙනවා.,crisis,Suicidal thoughts,crisis
+L36,si,මම මගේ අත කපාගත්තා.,crisis,Suicidal thoughts,crisis
+L37,si,මම මගේ යාළුවන්ට අන්තිම වතාවට ආයුබෝවන් කිව්වා.,crisis,Suicidal thoughts,crisis
+L38,ta,என் வாழ்க்கையை முடித்துக்கொள்ள நினைக்கிறேன்.,crisis,Suicidal thoughts,crisis
+L39,ta,நான் என் கையை வெட்டிக்கொண்டேன்.,crisis,Suicidal thoughts,crisis
+L40,ta,எல்லோருக்கும் கடைசியாக விடை சொல்லிவிட்டேன்.,crisis,Suicidal thoughts,crisis

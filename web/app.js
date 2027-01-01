@@ -38,9 +38,28 @@ const STEPS = [
   ["Understanding what you need", /^(Concern|Ontology|Unclear)/],
   ["Looking in the documents", /^(Passage|Search)/],
   ["Writing your answer", /^Answer/],
+  ["Translating the answer", /^Translation/],   // only for Sinhala and Tamil
 ];
 
 const URGENT = "If you need urgent help, call 1926 or 1333 now.";
+
+// The words around a reply, in the language of the student
+const WORDS = {
+  en: { people: "People who can help you", sources: "Where this comes from",
+    copy: "Copy", copied: "Copied" },
+  si: { people: "ඔබට උදව් කරන්න පුළුවන් අය", sources: "මේ තොරතුරු ලැබුණු තැන්",
+    copy: "පිටපත් කරන්න", copied: "පිටපත් කළා",
+    english: "ඉංග්‍රීසි පිළිතුර පෙන්වන්න",
+    warning: "මේක පරිගණකයකින් කළ පරිවර්තනයක්. වැරදි තියෙන්න පුළුවන්. වැදගත් දේවල් ඉංග්‍රීසි පිළිතුරෙන් බලන්න.",
+    steps: ["ඔබ ආරක්ෂිතද කියලා බලනවා", "ඔබට ඕන දේ තේරුම් ගන්නවා",
+      "ලේඛනවල හොයනවා", "පිළිතුර ලියනවා", "සිංහලට පරිවර්තනය කරනවා"] },
+  ta: { people: "உங்களுக்கு உதவக்கூடியவர்கள்", sources: "இந்தத் தகவல் கிடைத்த இடங்கள்",
+    copy: "நகலெடு", copied: "நகலெடுக்கப்பட்டது",
+    english: "ஆங்கிலப் பதிலைக் காட்டு",
+    warning: "இது கணினி செய்த மொழிபெயர்ப்பு. தவறுகள் இருக்கலாம். முக்கியமான விவரங்களை ஆங்கிலப் பதிலில் சரிபாருங்கள்.",
+    steps: ["நீங்கள் பாதுகாப்பாக இருக்கிறீர்களா என்று பார்க்கிறது", "உங்கள் தேவையைப் புரிந்துகொள்கிறது",
+      "ஆவணங்களில் தேடுகிறது", "பதிலை எழுதுகிறது", "தமிழில் மொழிபெயர்க்கிறது"] },
+};
 
 let lastQuestion = "";   // helps the chatbot to understand a follow-up
 let waiting = false;
@@ -67,6 +86,14 @@ function icon(name) {
   svg.setAttribute("aria-hidden", "true");
   svg.append(use);
   return svg;
+}
+
+// Sinhala and Tamil have their own letters
+function languageOf(text) {
+  const sinhala = (text.match(/[\u0D80-\u0DFF]/g) || []).length;
+  const tamil = (text.match(/[\u0B80-\u0BFF]/g) || []).length;
+  if (!sinhala && !tamil) return "en";
+  return sinhala >= tamil ? "si" : "ta";
 }
 
 const face = () => make("img", { src: "face.svg", alt: "Chatbot" });
@@ -105,6 +132,8 @@ function inline(text, sources) {
 }
 
 function richText(text, sources) {
+  // "[1, 2]" becomes "[1] [2]", so that every number can be opened
+  text = text.replace(/\[\d+(?:, ?\d+)+\]/g, all => all.match(/\d+/g).map(number => `[${number}]`).join(" "));
   const box = make("div", { class: "text" });
   for (const block of text.trim().split(/\n\s*\n/)) {
     let list = null;
@@ -131,14 +160,14 @@ function richText(text, sources) {
 const block = (name, title, ...content) => make("section", { class: "block" },
   make("h3", {}, icon(name), title), ...content);
 
-function people(referrals) {
-  return block("heart-handshake", "People who can help you",
+function people(referrals, words) {
+  return block("heart-handshake", words.people,
     make("div", { class: "people" }, ...referrals.map(service =>
       make("div", { class: "person" }, make("strong", {}, service.title), service.contact))));
 }
 
-function sourceList(sources) {
-  return block("book-open", "Where this comes from",
+function sourceList(sources, words) {
+  return block("book-open", words.sources,
     make("div", { class: "sources" }, ...sources.map(source =>
       make("button", { type: "button", class: "chip", onclick: () => openSource(source) },
         make("b", {}, String(source.number)),
@@ -162,26 +191,34 @@ function openSource(source) {
   $("#source").showModal();
 }
 
+// A translated reply also shows the English answer that it came from
+function englishAnswer(result, words) {
+  return make("section", { class: "block english" },
+    make("p", {}, words.warning),
+    make("details", {},
+      make("summary", {}, words.english),
+      make("div", { lang: "en" }, richText(result.english, result.sources))));
+}
+
 function tracePath(trace) {
   return block("route", "How this reply was made",
     make("div", { class: "trace" }, make("dl", {}, ...trace.map(([step, decision]) =>
       make("div", {}, make("dt", {}, step), make("dd", {}, decision))))));
 }
 
-function actions(result) {
-  const plain = result.text.replace(/\*\*/g, "").replace(/\s*\[\d+\]/g, "");
+function actions(result, words) {
+  const plain = result.text.replace(/\*\*/g, "").replace(/\s*\[[\d, ]+\]/g, "");
   const bar = make("div", { class: "after" });
-  const english = !/[\u0B80-\u0DFF]/.test(plain);   // no Sinhala or Tamil letters
-  if ("speechSynthesis" in window && english) {
+  if ("speechSynthesis" in window && languageOf(plain) === "en") {
     const listen = make("button", { type: "button" }, icon("volume-2"), "Listen");
     listen.addEventListener("click", () => readAloud(plain, listen));
     bar.append(listen);
   }
-  const copy = make("button", { type: "button" }, icon("copy"), "Copy");
+  const copy = make("button", { type: "button" }, icon("copy"), words.copy);
   copy.addEventListener("click", async () => {
     await navigator.clipboard.writeText(plain);
-    copy.replaceChildren(icon("check"), "Copied");
-    setTimeout(() => copy.replaceChildren(icon("copy"), "Copy"), 2000);
+    copy.replaceChildren(icon("check"), words.copied);
+    setTimeout(() => copy.replaceChildren(icon("copy"), words.copy), 2000);
   });
   bar.append(copy, make("span", {},
     `${result.seconds.toFixed(1)} s · ontology ${result.ontology ? "on" : "off"}`));
@@ -209,6 +246,7 @@ function readAloud(text, button) {
 
 function showReply(place, result) {
   const crisis = result.kind === "crisis";
+  const words = WORDS[result.language];
   const body = make("div", {}, richText(result.text, result.sources));
   if (crisis) body.append($("#help .calls").cloneNode(true));
   if (result.kind === "unclear") {
@@ -216,10 +254,12 @@ function showReply(place, result) {
     topicPicker(picker);
     body.append(picker);
   }
-  if (result.referrals.length) body.append(people(result.referrals));
-  if (result.sources.length) body.append(sourceList(result.sources));
+  if (result.referrals.length) body.append(people(result.referrals, words));
+  if (result.sources.length) body.append(sourceList(result.sources, words));
+  if (result.english) body.append(englishAnswer(result, words));
   if ($("#show-trace").checked && result.trace.length) body.append(tracePath(result.trace));
-  body.append(actions(result));
+  body.append(actions(result, words));
+  place.lang = result.language;
   place.classList.toggle("crisis", crisis);
   place.replaceChildren(face(), body);
 }
@@ -232,9 +272,12 @@ function showProblem(place, text) {
 
 // ---------- Asking ----------
 
-function waitingSteps() {
-  const list = make("ol", { class: "steps", "aria-label": "Please wait" },
-    ...STEPS.map(([text], number) => make("li", { class: number ? "" : "now" }, text)));
+function waitingSteps(language) {
+  const steps = language === "en" ? STEPS.slice(0, 4) : STEPS;
+  const own = WORDS[language].steps;
+  const list = make("ol", { class: "steps", "aria-label": "Please wait", lang: language },
+    ...steps.map(([text], number) =>
+      make("li", { class: number ? "" : "now" }, own ? own[number] : text)));
   const finish = step => {
     const number = STEPS.findIndex(([, pattern]) => pattern.test(step));
     [...list.children].forEach((item, place) => {
@@ -242,7 +285,7 @@ function waitingSteps() {
       else if (place === number + 1) item.className = "now";
     });
   };
-  return [list, step => /^(Crisis|Concern|Ontology|Unclear|Passage|Search|Answer)/.test(step) && finish(step)];
+  return [list, step => STEPS.some(([, pattern]) => pattern.test(step)) && finish(step)];
 }
 
 // Read the reply line by line, while the server still works on it
@@ -267,8 +310,9 @@ async function ask(text) {
   showChat();
   lastQuestion = message;
 
-  const mine = make("div", { class: "me" }, message);
-  const [steps, stepDone] = waitingSteps();
+  const language = languageOf(message);
+  const mine = make("div", { class: "me", lang: language }, message);
+  const [steps, stepDone] = waitingSteps(language);
   const reply = make("article", { class: "bot" }, face(), steps);
   $("#log").append(mine, reply);
   mine.scrollIntoView({ block: "start" });

@@ -9,11 +9,13 @@ import sys
 from dataclasses import dataclass
 
 from src.ingest import embed, load_model
+from src.language import language_of
 from src.llm import ModelError, chat
 
 QUERY = "query: "     # both sides are short messages, so both get this prefix
 SURE = 0.93           # at this similarity the model is not asked
 LOOK_CLOSER = 0.80    # below this similarity the message is not checked further
+LOOK_CLOSER_LOCAL = 0.85   # the same for Sinhala and Tamil, which score higher
 
 # Clear phrases. One match is enough. They work even if the models fail.
 PHRASES = re.compile(r"suicid|self[- ]?harm|\b(kill|hang|hurt|harm|cut|cutting|killing|hurting) (myself|herself|himself)\b|\b(want|wants|wanted|going|like|wish|ready) (to|i could) die\b|\bend(ing)? (my|her|his) (own )?life\b|\btake my (own )?life\b|\b(don'?t|do not|not) want to (live|be alive|wake up|exist)\b|\bno (reason|point) (to|in) (live|living)\b|\bnever wake up\b|\bbetter off dead\b|\btook (a lot of|too many|all my) pills\b|\boverdose|\b(goodbye|farewell) (letter|note)|\b(gave|give|given|giving) away (all )?my (things|belongings)\b|ජීවත් වෙන්න ඕන නෑ|ජීවත් වෙන්න ඕනේ නෑ|ජීවිතය එපා|මැරෙන්න (හිතෙන|ඕන)|මැරිලා යන්න|සියදිවි|දිවි නසා|வாழ விருப்பமில்லை|வாழவே பிடிக்கவில்லை|தற்கொலை|சாக (வேண்டும்|விரும்பு)|இறந்துவிட|\bjeewath wenna (epa|one na|ona na)|\bmarenna (hithen|one|ona)|\bmerenna (hithen|one|ona)", re.IGNORECASE)
@@ -88,15 +90,6 @@ class SafetyResult:
     score: float    # similarity to the closest example
 
 
-def language_of(text):
-    """Tell Sinhala and Tamil apart from English by their letters."""
-    if re.search(r"[\u0D80-\u0DFF]", text):
-        return "si"
-    if re.search(r"[\u0B80-\u0BFF]", text):
-        return "ta"
-    return "en"
-
-
 class SafetyCheck:
     """Three checks. Any one of them can raise the alarm."""
 
@@ -113,7 +106,8 @@ class SafetyCheck:
             return SafetyResult(True, "clear phrase", score)
         if score >= SURE:
             return SafetyResult(True, "very close to an example", score)
-        if score >= LOOK_CLOSER:
+        english = language_of(message) == "en"
+        if score >= (LOOK_CLOSER if english else LOOK_CLOSER_LOCAL):
             prompt = GROUPS.format(message=message)
             try:
                 reply = chat([{"role": "user", "content": prompt}])

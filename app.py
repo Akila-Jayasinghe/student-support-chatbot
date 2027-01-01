@@ -19,6 +19,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from src import config
+from src.llm import ModelError
 from src.pipeline import Chatbot
 
 HOST, PORT = "127.0.0.1", 8000   # only this computer can open the page
@@ -57,6 +58,8 @@ def as_data(result, ontology):
                       for service in result.referrals],
         "trace": list(result.trace),
         "seconds": round(result.seconds, 1),
+        "language": result.language,
+        "english": result.english,
         "ontology": ontology,
     }
 
@@ -71,6 +74,13 @@ def answer(message, earlier, ontology, events):
         print("Error:", repr(problem))
         events.put({"failed": True})
     events.put(None)                  # nothing more will come
+
+
+def prepare_translation():
+    try:
+        chatbot.translator.load()
+    except ModelError as problem:     # English still works without it
+        print(f"Sinhala and Tamil do not work yet. {problem}")
 
 
 def lines(events):
@@ -114,4 +124,6 @@ if __name__ == "__main__":
     address = f"http://localhost:{PORT}"
     print(f"Ready. Open {address}  (press Ctrl+C to stop)")
     threading.Timer(1, webbrowser.open, [address]).start()
+    # Load the translation model while the student reads the page
+    threading.Thread(target=prepare_translation, daemon=True).start()
     uvicorn.run(app, host=HOST, port=PORT, log_level="warning")
