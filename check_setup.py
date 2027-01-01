@@ -11,9 +11,8 @@ from importlib.metadata import PackageNotFoundError, version
 from src import config
 
 PACKAGES = [
-    "starlette", "uvicorn", "ollama", "sentence-transformers", "transformers", "torch",
-    "faiss-cpu", "numpy", "owlready2", "jdk4py", "pypdf", "pandas",
-    "langdetect", "sentencepiece",
+    "starlette", "uvicorn", "ollama", "sentence-transformers", "transformers",
+    "torch", "faiss-cpu", "numpy", "owlready2", "jdk4py", "pypdf",
 ]
 
 problems = []
@@ -21,7 +20,7 @@ problems = []
 
 def report(ok, name, detail, needed=True):
     """Print one line, and remember it if something needed is missing."""
-    mark = "OK  " if ok else ("FAIL" if needed else "LATER")
+    mark = "OK  " if ok else ("FAIL" if needed else "NOTE")
     print(f"[{mark}] {name}: {detail}")
     if not ok and needed:
         problems.append(name)
@@ -62,12 +61,18 @@ def check_downloads():
         return any(isinstance(try_to_load_from_cache(model, name), str) for name in names)
 
     weights = ["model.safetensors", "pytorch_model.bin"]
-    found = is_downloaded(config.EMBEDDING_MODEL, weights)
-    report(found, "Embedding model", "downloaded" if found else "not downloaded")
+    for name, model, needed in (
+            ("Embedding model", config.EMBEDDING_MODEL, True),
+            ("Translation model", config.TRANSLATION_MODEL, False)):
+        found = is_downloaded(model, weights)
+        report(found, name,
+               "downloaded" if found else f"run: hf download {model}", needed)
 
-    found = is_downloaded(config.TRANSLATION_MODEL, weights)
-    report(found, "Translation model",
-           "downloaded" if found else "not downloaded, needed in step 14", needed=False)
+
+def check_index():
+    found = (config.INDEX_DIR / "index.faiss").exists()
+    report(found, "Search index",
+           "built" if found else "run: python -m src.ingest")
 
 
 def check_ollama():
@@ -97,9 +102,10 @@ if __name__ == "__main__":
     check_packages()
     check_java()
     check_downloads()
+    check_index()
     check_ollama()
     print()
     if problems:
         print("Fix these first:", ", ".join(problems))
         sys.exit(1)
-    print("Ready for step 3.")
+    print("Ready. Start the chatbot with: python app.py")

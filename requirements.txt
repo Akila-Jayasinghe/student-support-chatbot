@@ -16,10 +16,5 @@ numpy==2.5.5
 owlready2==0.51
 jdk4py==25.0.5.1
 
-# Documents and results
+# Reading the original PDF documents
 pypdf==7.4.2
-pandas==3.1.2
-
-# Sinhala and Tamil
-langdetect==1.0.9
-sentencepiece==0.2.3
