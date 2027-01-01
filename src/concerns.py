@@ -20,7 +20,13 @@ SHORTLIST = 4       # how many concerns the language model may choose from
 RULES = """You sort messages from university students by topic.
 Choose the topic that best fits the message. Choose 0 if the message is a
 general question, small talk, or fits no topic.
-Reply with only the number."""
+{hint}Reply with only the number."""
+
+# Added only if Low mood is on the shortlist, so other messages stay the same
+LOW_MOOD = "Low mood"
+MOOD_HINT = """Lost interest or pulling away from people is a sign of low mood, even if the
+message is also about studies.
+"""
 
 
 @dataclass
@@ -62,8 +68,10 @@ class ConcernMatcher:
         topics = "\n".join(
             f"{number}. {concern.title}: {concern.description}"
             for number, (score, concern) in enumerate(best, start=1))
+        near_mood = any(concern.title == LOW_MOOD for score, concern in best)
+        rules = RULES.format(hint=MOOD_HINT if near_mood else "")
         reply = chat([
-            {"role": "system", "content": RULES},
+            {"role": "system", "content": rules},
             {"role": "user", "content": f"Topics:\n0. None of these\n{topics}"
                                         f"\n\nMessage: {question}\n\nNumber:"},
         ])
