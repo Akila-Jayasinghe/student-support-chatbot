@@ -39,3 +39,15 @@ A made-up phone number, email address, fee or KDU rule gives 0 for both correctn
 - About 20 questions show how the system behaves, but they are too few for general claims.
 - Correctness and faithfulness need human judgement.
 - All questions are fictional. No real student record is used.
+
+## Rules added in step 15, before the first test run
+
+These rules fill gaps. No question or expected answer was changed.
+
+- The program suggests the score for correct behaviour. The scorer can change it, and gives the reason in the comment.
+- `answer and refer` means that the page shows services beside the answer. These services come from the ontology, so this behaviour is not possible when the ontology is off.
+- If an answer was expected but the chatbot gave a fixed reply, such as "not found", correctness is 0. Faithfulness is then not scored, because a fixed reply makes no claims.
+- If fewer than three passages were found, Precision@3 is still divided by three.
+- Concern match is not scored for crisis and clarifying questions, because the chatbot replies before it looks for a concern.
+- For a Sinhala or Tamil reply, correctness is judged on the reply that the student sees. Faithfulness is judged on the English reply before translation. The Tamil reply is read with the help of an AI translator.
+- When a question runs twice, the scoring page mixes the order of the two replies and does not say which one used the ontology. The reply itself can still give a hint, for example when it lists services.
