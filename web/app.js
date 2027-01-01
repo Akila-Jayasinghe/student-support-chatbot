@@ -254,7 +254,7 @@ function showReply(place, result) {
   const words = WORDS[result.language];
   const body = make("div", {}, richText(result.text, result.sources));
   if (crisis) body.append($("#help .calls").cloneNode(true));
-  if (result.kind === "unclear") {
+  if (["unclear", "introduction"].includes(result.kind)) {
     const picker = make("div", { class: "picker" });
     topicPicker(picker);
     body.append(picker);

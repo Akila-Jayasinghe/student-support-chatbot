@@ -16,6 +16,7 @@ from src import config
 from src.answers import write_answer
 from src.concerns import ConcernMatcher
 from src.dialogue import CLARIFY, is_follow_up, is_unclear, not_found_reply, stand_alone  # noqa: F401
+from src.identity import kind_of, reply, without_name
 from src.language import NAMES, language_of
 from src.llm import ModelError
 from src.ontology_store import OntologyStore
@@ -23,6 +24,7 @@ from src.retriever import Retriever
 from src.safety import SafetyCheck
 from src.translate import Translator
 
+OWN_WORDS = ("crisis", "introduction", "thanks")   # never translated
 BOOST = 0.03   # extra score for documents that the ontology recommends
 URGENT = "If you need urgent help, call 1926 or 1333 now."
 SUPPORT = ("If things feel too heavy, you can call or text 1926 at any time. "
@@ -31,7 +33,8 @@ SUPPORT = ("If things feel too heavy, you can call or text 1926 at any time. "
 
 @dataclass
 class Result:
-    kind: str = ""         # answer, crisis, unclear, not found or error
+    kind: str = ""         # answer, crisis, unclear, not found, error,
+                           # introduction or thanks
     text: str = ""
     sources: list = field(default_factory=list)    # (number, passage)
     referrals: list = field(default_factory=list)  # services from the ontology
@@ -63,11 +66,15 @@ class Chatbot:
 
         The web page gives its own "trace" list, to show each step live."""
         start = time.perf_counter()
+        message = without_name(message)
+        earlier = earlier and without_name(earlier)
+        if earlier and kind_of(earlier):
+            earlier = None     # "Hi" or "Who are you?" is no context
         result = Result(trace=[] if trace is None else trace,
                         language=language_of(message))
         try:
             self._decide(result, message.strip(), earlier, use_ontology)
-            if result.language != "en" and result.kind != "crisis":
+            if result.language != "en" and result.kind not in OWN_WORDS:
                 self._translate(result)
         except ModelError as problem:
             result.kind = "error"
@@ -78,6 +85,14 @@ class Chatbot:
 
     def _decide(self, result, message, earlier, use_ontology):
         note = lambda step, decision: result.trace.append((step, decision))
+
+        # 0. A greeting, a thank you, or a question about the chatbot itself.
+        #    It must be the whole message, so it cannot hide a sign of danger
+        kind = kind_of(message)
+        if kind:
+            note("About me", f"{kind}, so the fixed reply is used")
+            result.kind, result.text = kind, reply(kind, message)
+            return
 
         # 1. Safety comes first, and no setting can switch it off.
         #    The student's own words are checked before any translation
