@@ -40,6 +40,16 @@ SHORT = """
 10. Use very short sentences with simple words. Put only one fact in each
     sentence. Do not write about "the passages"."""
 
+# Used only if the question asks "how many" and a passage says that there is
+# no limit. Without it, the model invented a number. In every reply, it made
+# other answers worse.
+HOW_MANY = re.compile(r"\bhow (many|often)\b", re.IGNORECASE)
+NO_LIMIT = "as many times as needed"      # the words in the documents
+MAIN_POINT = "3. Begin the answer with the main point."
+NO_NUMBER = """ If the student asks "how many" and
+   the passages give no number, begin by saying that there is no fixed number.
+  """
+
 NO_DETAIL = "My documents do not give this"   # the words in rule 6
 # Reads the two parts of the reply
 FORM = re.compile(r"PASSAGES:(.*?)ANSWER:(.*)", re.DOTALL | re.IGNORECASE)
@@ -65,7 +75,10 @@ def build_messages(question, passages, short=False):
     """Return the messages for one question and its passages."""
     content = (f"Passages:\n\n{format_passages(passages)}\n\n"
                f"Question: {question}")
-    return [{"role": "system", "content": RULES + (SHORT if short else "")},
+    rules = RULES + (SHORT if short else "")
+    if HOW_MANY.search(question) and NO_LIMIT in content:
+        rules = rules.replace(MAIN_POINT, MAIN_POINT + NO_NUMBER)
+    return [{"role": "system", "content": rules},
             {"role": "user", "content": content}]
 
 
